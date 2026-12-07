@@ -1,0 +1,16 @@
+node_modules/
+dist/
+.DS_Store
+*.log
+.env
+.env.*
+.vercel/
+
+.freebuff/
+.cloud-attachments/
+.audit/
+Startup_Proposal.docx
+startup_proposal.md
+convert.ps1
+make_docx.ps1
+~$*

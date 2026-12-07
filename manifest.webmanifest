@@ -1,0 +1,17 @@
+{
+  "name": "Jurnal Harian SMK Telekomunikasi Tunas Harapan",
+  "short_name": "Jurnal Harian",
+  "description": "Jurnal harian, absensi murid & guru, serta pencatatan pelanggaran siswa.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0b1f3a",
+  "theme_color": "#0b1f3a",
+  "lang": "id",
+  "icons": [
+    {
+      "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' rx='40' fill='%230b1f3a'/%3E%3Cpath d='M48 144V56l48 28 48-28v88' fill='none' stroke='%2338bdf8' stroke-width='16' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='96' cy='156' r='8' fill='%2338bdf8'/%3E%3C/svg%3E",
+      "sizes": "192x192",
+      "type": "image/svg+xml"
+    }
+  ]
+}
