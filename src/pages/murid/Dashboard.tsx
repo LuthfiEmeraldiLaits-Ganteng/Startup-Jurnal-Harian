@@ -40,7 +40,7 @@ export function MuridDashboard({ onNavigate }: { onNavigate: (id: string) => voi
   return (
     <>
       <PageHead
-        title={`Halo, ${murid.nama.split(" ")[0]} 👋`}
+        title={`Halo, ${murid.nama.split(" ")[0]}`}
         sub="Ini ringkasan kehadiran dan catatan kedisiplinanmu. Kamu hanya dapat melihat data, tidak mengubahnya."
       />
 

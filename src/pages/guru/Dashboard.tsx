@@ -42,7 +42,7 @@ export function GuruDashboard({ onNavigate }: { onNavigate: (id: string) => void
   return (
     <>
       <PageHead
-        title={`Halo, ${namaPanggilan} 👋`}
+        title={`Halo, ${namaPanggilan}`}
         sub="Ringkasan kehadiran, jurnal mengajar, dan kedisiplinan siswa sekolah hari ini."
         action={
           <>

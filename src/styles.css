@@ -731,3 +731,597 @@ table.data td.slot-cell:focus-visible {
   .role-picker { flex-direction: column; }
   .login-art-body h1 { font-size: 25px; }
 }
+/* ============================================================
+   School ledger theme
+   A quieter, print-inspired look for an Indonesian school office.
+   ============================================================ */
+
+:root {
+  --bg: #f2eee4;
+  --surface: #fdfbf5;
+  --ink: #1c2620;
+  --ink-soft: #3d4a42;
+  --muted: #6b776f;
+  --muted-2: #8d978f;
+  --line: #ddd7c8;
+  --line-strong: #c9c0ad;
+  --navy: #14382a;
+  --primary: #1f5a42;
+  --primary-dark: #164533;
+  --teal: #2d6b55;
+  --amber: #8a6118;
+  --red: #9e3b2d;
+  --violet: #5a4b63;
+  --shadow: none;
+  --radius: 8px;
+}
+
+body {
+  font-family: "IBM Plex Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+}
+
+h1, h2, h3, h4 {
+  font-family: "IBM Plex Serif", Georgia, "Times New Roman", serif;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+/* ---------- Sidebar ---------- */
+.sidebar {
+  background: var(--navy);
+  border-right: 1px solid #0d2a1f;
+  padding: 24px 16px 18px;
+}
+
+.brand {
+  border-bottom: 1px solid rgba(240, 230, 204, 0.14);
+  padding: 0 6px 18px;
+  margin-bottom: 14px;
+}
+
+.brand-mark {
+  border-radius: 6px;
+  background: #0e2b20;
+  border: 1px solid rgba(240, 230, 204, 0.2);
+}
+
+.brand-name {
+  font-family: "IBM Plex Serif", Georgia, serif;
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: 0;
+}
+
+.brand-sub {
+  color: #a9b8ad;
+  letter-spacing: 0.08em;
+}
+
+.nav-label {
+  color: #8fa397;
+  letter-spacing: 0.16em;
+}
+
+.nav-item {
+  border-radius: 4px;
+  color: #c7d2c9;
+  font-weight: 500;
+}
+
+.nav-item:hover {
+  background: #1e4636;
+  color: #fff;
+}
+
+.nav-item.active {
+  background: var(--bg);
+  color: var(--navy);
+  box-shadow: none;
+  border-left: 3px solid #c9a85c;
+  padding-left: 9px;
+}
+
+.nav-dot {
+  background: var(--primary);
+}
+
+.school-card,
+.btn-sidebar {
+  border-radius: 4px;
+  background: transparent;
+  border-color: rgba(240, 230, 204, 0.16);
+}
+
+.user-avatar {
+  border-radius: 4px;
+  background: #1e4636;
+  color: #f0e6cc;
+  border-color: rgba(240, 230, 204, 0.18);
+}
+
+.link-muted {
+  color: #8fa397;
+}
+
+/* ---------- Top bar ---------- */
+.main {
+  padding: 28px 36px 40px;
+}
+
+.date-chip {
+  background: transparent;
+  border-color: var(--line-strong);
+  border-radius: 4px;
+  color: var(--ink-soft);
+}
+
+.role-chip {
+  border-radius: 3px;
+  font-size: 9.5px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.role-chip.role-guru {
+  background: #e8efe7;
+  color: #1f5a42;
+  border-color: #cfdccf;
+}
+
+.role-chip.role-murid {
+  background: #eef0e7;
+  color: #52633c;
+  border-color: #d9ddc9;
+}
+
+.topbar-avatar {
+  background: var(--primary);
+  border-radius: 4px;
+  font-family: "IBM Plex Serif", Georgia, serif;
+}
+
+/* ---------- Page headings ---------- */
+.page-title {
+  font-size: 28px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.page-sub {
+  font-size: 12.5px;
+  color: var(--muted);
+}
+
+/* ---------- Cards ---------- */
+.card {
+  border-radius: 6px;
+  box-shadow: none;
+  background: var(--surface);
+}
+
+.card-head {
+  padding: 14px 18px;
+  border-bottom: 1px solid var(--line);
+}
+
+.card-title {
+  font-family: "IBM Plex Serif", Georgia, serif;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.card-sub {
+  color: var(--muted);
+}
+
+/* ---------- Stats ---------- */
+.stat-grid {
+  gap: 12px;
+}
+
+.stat {
+  border-radius: 6px;
+  box-shadow: none;
+  background: var(--surface);
+  border-top: 3px solid var(--primary);
+  padding: 15px 18px;
+}
+
+.stat::after {
+  display: none;
+}
+
+.stat-icon {
+  width: auto;
+  height: auto;
+  margin-bottom: 7px;
+  background: transparent !important;
+  display: inline-grid;
+  color: var(--primary);
+}
+
+.stat-icon.tone-green { color: #2f6f4f; }
+.stat-icon.tone-blue { color: #2f5f6f; }
+.stat-icon.tone-amber { color: #8a6118; }
+.stat-icon.tone-red { color: #9e3b2d; }
+.stat-icon.tone-violet { color: #5a4b63; }
+
+.stat-label {
+  font-size: 10.5px;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.stat-value {
+  font-family: "IBM Plex Serif", Georgia, serif;
+  font-size: 30px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+/* ---------- Badges ---------- */
+.badge {
+  border-radius: 3px;
+  padding: 3px 7px;
+  font-size: 9.5px;
+  font-weight: 600;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+}
+
+/* ---------- Buttons ---------- */
+.btn {
+  border-radius: 4px;
+  font-weight: 600;
+}
+
+.btn-primary {
+  background: var(--primary);
+  color: #fff;
+  box-shadow: none;
+}
+
+.btn-primary:hover {
+  background: var(--primary-dark);
+}
+
+.btn-soft {
+  background: #e7eee6;
+  color: #1f5a42;
+  border-color: #cfdccf;
+}
+
+.btn-soft:hover {
+  background: #dbe6da;
+}
+
+.btn-ghost {
+  background: transparent;
+  border-color: var(--line-strong);
+}
+
+.btn-ghost:hover {
+  background: #f6f2e8;
+}
+
+.btn-danger {
+  background: #f7e9e5;
+  color: #9e3b2d;
+  border-color: #e8cfc8;
+}
+
+.btn-sm {
+  border-radius: 4px;
+}
+
+.icon-btn {
+  border-radius: 4px;
+}
+
+.icon-btn:hover {
+  background: #f0ece1;
+}
+
+/* ---------- Forms ---------- */
+.field-label {
+  font-size: 10.5px;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+input[type="text"], input[type="email"], input[type="password"], input[type="date"],
+input[type="number"], input[type="search"], select, textarea {
+  background: #fffdf8;
+  border-radius: 4px;
+  border-color: var(--line-strong);
+}
+
+input:focus, select:focus, textarea:focus {
+  border-color: #7d9b87;
+  box-shadow: 0 0 0 3px rgba(31, 90, 66, 0.12);
+}
+
+/* ---------- Table ---------- */
+table.data th {
+  background: #f5f1e6;
+  border-bottom: 1px solid var(--line-strong);
+  color: #5d685f;
+  letter-spacing: 0.09em;
+}
+
+table.data td {
+  border-bottom: 1px solid #ece7da;
+}
+
+table.data tbody tr:hover {
+  background: #faf7ee;
+}
+
+table.data tr.jadwal-break td {
+  background: #efeadd;
+  color: #5d685f;
+}
+
+table.data td.slot-cell:hover {
+  background: #edf2ea;
+}
+
+.slot-btn {
+  background: #e7eee6;
+  color: #1f5a42;
+  border-color: #cfdccf;
+  border-radius: 3px;
+}
+
+.slot-btn:hover {
+  background: #dbe6da;
+}
+
+/* ---------- Progress & charts ---------- */
+.progress {
+  height: 5px;
+  border-radius: 2px;
+  background: #e6e1d3;
+}
+
+.progress-fill {
+  border-radius: 2px;
+}
+
+.progress-fill.tone-green { background: #2f6f4f; }
+.progress-fill.tone-amber { background: #a87a26; }
+.progress-fill.tone-red { background: #a84735; }
+.progress-fill.tone-blue { background: #3c6e7f; }
+
+.chart-bar {
+  border-radius: 1px;
+}
+
+.chart-bar.b-green { background: #2f6f4f; }
+.chart-bar.b-red { background: #b85a44; }
+
+/* ---------- Sidebar cards ---------- */
+.feed-icon,
+.empty-icon,
+.ib-icon,
+.toast-icon {
+  border-radius: 4px;
+}
+
+.empty-icon {
+  background: #efeadd;
+}
+
+.info-box {
+  border-radius: 4px;
+  background: #f6f2e8;
+}
+
+.violation-card {
+  border-radius: 4px;
+  background: transparent;
+}
+
+.journal-note {
+  border-radius: 4px;
+}
+
+.subject-item {
+  border-radius: 4px;
+}
+
+/* ---------- Modal & toast ---------- */
+.modal {
+  border-radius: 6px;
+  box-shadow: 0 24px 50px -24px rgba(20, 56, 42, 0.55);
+}
+
+.modal-foot {
+  border-radius: 0 0 6px 6px;
+  background: #f6f2e8;
+}
+
+.toast {
+  border-radius: 4px;
+  background: #14382a;
+  box-shadow: 0 16px 32px -18px rgba(20, 56, 42, 0.7);
+}
+
+.toast-error {
+  background: #5a221b;
+}
+
+/* ---------- Login ---------- */
+.login {
+  grid-template-columns: 0.95fr 1fr;
+  background: var(--bg);
+}
+
+.login-art {
+  background:
+    repeating-linear-gradient(0deg, transparent, transparent 35px, rgba(240, 230, 204, 0.055) 35px, rgba(240, 230, 204, 0.055) 36px),
+    #14382a;
+  padding: 48px 52px 38px;
+}
+
+.login-art::before,
+.login-art::after,
+.login-art-glow {
+  display: none;
+}
+
+.login-school {
+  font-family: "IBM Plex Serif", Georgia, serif;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.login-school-sub {
+  color: #a9b8ad;
+}
+
+.login-eyebrow {
+  color: #c9a85c;
+  letter-spacing: 0.18em;
+}
+
+.login-art-body h1 {
+  font-family: "IBM Plex Serif", Georgia, serif;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.login-art-body h1 em {
+  color: #d9c18c;
+}
+
+.login-art-body p {
+  color: #b8c6bc;
+}
+
+.lf-icon {
+  border-radius: 3px;
+  background: transparent;
+  border-color: rgba(240, 230, 204, 0.25);
+  color: #d9c18c;
+}
+
+.login-art-foot {
+  border-top-color: rgba(240, 230, 204, 0.16);
+}
+
+.login-stat b {
+  font-family: "IBM Plex Serif", Georgia, serif;
+  font-weight: 600;
+}
+
+.login-stat span {
+  color: #a9b8ad;
+}
+
+.login-panel {
+  background: var(--bg);
+  padding: 40px;
+}
+
+.login-form-wrap {
+  width: 100%;
+  max-width: 420px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 30px 30px 26px;
+}
+
+.login-form-wrap h2 {
+  font-size: 27px;
+  font-weight: 600;
+}
+
+.login-welcome {
+  color: var(--muted);
+}
+
+.role-picker {
+  gap: 8px;
+  margin: 18px 0 16px;
+}
+
+.role-card {
+  border-radius: 4px;
+  border-width: 1px;
+  background: #fffdf8;
+}
+
+.role-card.selected {
+  border-color: var(--primary);
+  box-shadow: inset 3px 0 0 var(--primary);
+}
+
+.role-icon {
+  border-radius: 3px;
+}
+
+.role-check {
+  background: var(--primary);
+  border-radius: 2px;
+}
+
+.demo-box {
+  border-radius: 4px;
+  background: #f6f2e8;
+  border-color: var(--line-strong);
+}
+
+.demo-tag.role-guru {
+  background: #e7eee6;
+  color: #1f5a42;
+}
+
+.demo-tag.role-murid {
+  background: #eef0e7;
+  color: #52633c;
+}
+
+/* ---------- Responsive adjustments ---------- */
+@media (max-width: 980px) {
+  .login-art {
+    padding: 28px 26px 24px;
+  }
+
+  .login-panel {
+    padding: 26px 20px 40px;
+  }
+
+  .login-form-wrap {
+    padding: 24px 20px 22px;
+  }
+}
+
+@media (max-width: 900px) {
+  .main {
+    padding: 16px 16px 32px;
+  }
+
+  .page-title {
+    font-size: 23px;
+  }
+}
+
+/* Muted badge palette, matched to the paper and ink colours. */
+.badge-green { background: #e7eee6; color: #2f5f47; border-color: #cfdccf; }
+.badge-blue { background: #e9efe8; color: #2f5f47; border-color: #d4ded2; }
+.badge-violet { background: #eeeae9; color: #5a4b63; border-color: #ded6da; }
+.badge-amber { background: #f3eee0; color: #7a5a1c; border-color: #e4d9c2; }
+.badge-red { background: #f5e8e3; color: #8f3b2e; border-color: #e6d0c8; }
+.badge-slate { background: #eeeadf; color: #5d685f; border-color: #ddd7c8; }
+
+.role-icon.tone-blue,
+.role-icon.tone-green {
+  background: #e7eee6;
+  color: #2f5f47;
+}
