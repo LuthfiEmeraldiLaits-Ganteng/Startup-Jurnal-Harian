@@ -1,4 +1,5 @@
 import { useState, type ReactNode } from "react";
+import logoSmk from "../assets/logo-smk-tth.webp";
 import { Icon, type IconName } from "../components/ui";
 import { useStore } from "../store";
 import { HARI, BULAN, labelMapelGuru, parseISO, todayISO } from "../lib/utils";
@@ -33,10 +34,7 @@ export function Shell({
       <aside className={`sidebar ${mobileOpen ? "open" : ""}`}>
         <div className="brand">
           <div className="brand-mark">
-            <svg viewBox="0 0 40 40" width="26" height="26" fill="none" aria-hidden="true">
-              <path d="M7 29V13l13 8 13-8v16" stroke="#f0e6cc" strokeWidth="4" strokeLinecap="round" strokeLinejoin="round" />
-              <circle cx="20" cy="31" r="2.4" fill="#f0e6cc" />
-            </svg>
+            <img src={logoSmk} alt="Logo SMK Telekomunikasi Tunas Harapan" />
           </div>
           <div>
             <div className="brand-name">SMK Tunas Harapan</div>

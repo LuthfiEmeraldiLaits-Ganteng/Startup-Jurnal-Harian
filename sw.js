@@ -1,5 +1,13 @@
-const CACHE_NAME = "jurnal-harian-v1";
-const PRECACHE = ["/", "/index.html"];
+const CACHE_NAME = "jurnal-harian-v2";
+const PRECACHE = [
+  "/",
+  "/index.html",
+  "/manifest.webmanifest",
+  "/icons/icon-32.png",
+  "/icons/icon-48.png",
+  "/icons/icon-192.png",
+  "/icons/icon-512.png",
+];
 
 self.addEventListener("install", (event) => {
   event.waitUntil(

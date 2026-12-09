@@ -1,4 +1,5 @@
 import { useState } from "react";
+import logoSmk from "../assets/logo-smk-tth.webp";
 import { Icon } from "../components/ui";
 import { useStore } from "../store";
 import { kelasList } from "../lib/utils";
@@ -47,10 +48,7 @@ export function Login() {
         <div className="login-art-glow" />
         <div className="login-brand">
           <div className="brand-mark brand-mark-lg">
-            <svg viewBox="0 0 40 40" width="30" height="30" fill="none" aria-hidden="true">
-              <path d="M7 29V13l13 8 13-8v16" stroke="#f0e6cc" strokeWidth="4" strokeLinecap="round" strokeLinejoin="round" />
-              <circle cx="20" cy="31" r="2.4" fill="#f0e6cc" />
-            </svg>
+            <img src={logoSmk} alt="Logo SMK Telekomunikasi Tunas Harapan" />
           </div>
           <div>
             <div className="login-school">SMK Telekomunikasi</div>
