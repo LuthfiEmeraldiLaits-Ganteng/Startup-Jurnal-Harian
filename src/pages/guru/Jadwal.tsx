@@ -47,7 +47,9 @@ export function JadwalPage() {
             </select>
           </label>
           <div className="spacer" />
-          <span className="txt-small txt-muted">{studentsOfKelas(db, kelas).length} murid</span>
+          <span className="txt-small txt-muted">
+            Klik jam untuk menulis jurnal · {studentsOfKelas(db, kelas).length} murid
+          </span>
         </div>
         <CardHead title={`Jadwal ${kelas}`} sub="Senin–Kamis 10 jam · Jumat 8 jam" />
         <JadwalTable kelas={kelas} onPilihJam={pilihJam} />

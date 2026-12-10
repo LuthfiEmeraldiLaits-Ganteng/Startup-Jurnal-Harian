@@ -1,11 +1,10 @@
 import { Fragment } from "react";
-import { Badge, EmptyState, Icon } from "./ui";
+import { EmptyState } from "./ui";
 import { useStore } from "../store";
 import {
   HARI_JADWAL, ISTIRAHAT, JAM_WAKTU, guruUntuk, jadwalKelas, kategoriMapel,
 } from "../lib/jadwal";
 
-const TONE = { umum: "slate", pilihan: "amber", kejuruan: "violet" } as const;
 const LABEL = { umum: "Umum", pilihan: "Pilihan", kejuruan: "Kejuruan" } as const;
 
 function namaGuru(nama?: string) {
@@ -75,24 +74,10 @@ export function JadwalTable({
                       } : undefined}
                     >
                       <div className="cell-name" style={{ fontWeight: 600 }}>{mapel}</div>
-                      <div className="cell-sub" title={guru}>
-                        {namaGuru(guru)}
+                      <div className="slot-meta" title={guru}>
+                        <span className="cell-sub">{namaGuru(guru)}</span>
+                        <span className={`slot-kind kind-${kategori}`}>{LABEL[kategori]}</span>
                       </div>
-                      <div style={{ marginTop: 4 }}>
-                        <Badge tone={TONE[kategori]}>{LABEL[kategori]}</Badge>
-                      </div>
-                      {onPilihJam && (
-                        <button
-                          className="slot-btn"
-                          title={`Buat jurnal ${mapel} · ${kelas} · ${hari} jam ${jam + 1}`}
-                          onClick={(e) => {
-                            e.stopPropagation();
-                            onPilihJam({ hari, jam: jam + 1, mapel, guru });
-                          }}
-                        >
-                          <Icon name="plus" size={11} /> Jurnal
-                        </button>
-                      )}
                     </td>
                   );
                 })}
