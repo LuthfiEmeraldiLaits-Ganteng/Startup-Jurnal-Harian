@@ -15,3 +15,4 @@ convert.ps1
 make_docx.ps1
 ~$*
 .vercel
+.env*
