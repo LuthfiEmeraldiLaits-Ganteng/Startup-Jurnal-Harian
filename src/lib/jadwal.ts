@@ -363,10 +363,10 @@ function bangunJadwal() {
 
 /** Jadwal pekanan satu kelas (disusun global agar tidak ada guru yang bentrok). */
 export function jadwalKelas(kelas: string): Record<string, string[]> {
-  // Jadwal kelas 10 dan 11 belum disusun bersama kelas 12.
-  // Kosongkan dulu agar tidak ada guru yang tampil mengajar di dua kelas sekaligus.
+  // Kelas 10 dan 11 belum ikut penyusunan terkoordinasi: jadwalnya disusun per
+  // kelas (susunDasar), sehingga guru bisa muncul di dua kelas jam yang sama.
   if (!KELAS_JADWAL.includes(kelas)) {
-    return Object.fromEntries(HARI_JADWAL.map((hari) => [hari, []]));
+    return susunDasar(kelas);
   }
   return bangunJadwal()[kelas] ?? susunDasar(kelas);
 }

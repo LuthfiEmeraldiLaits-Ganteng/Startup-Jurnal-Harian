@@ -26,7 +26,7 @@ export function JadwalTable({
       <EmptyState
         icon="calendar"
         title="Jadwal belum tersedia"
-        sub="Jadwal kelas 10 dan 11 belum ditampilkan agar tidak bentrok dengan kelas 12."
+        sub="Jadwal kelas ini belum tersedia."
       />
     );
   }

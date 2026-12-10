@@ -1044,8 +1044,7 @@ table.data td.slot-cell:focus-visible {
 /* ============ Info boxes ============ */
 
 .info-box {
-  display: flex;
-  gap: 11px;
+  display: flow-root;
   padding: 12px 14px;
   border-radius: 4px;
   background: #f6f2e8;
@@ -1056,7 +1055,9 @@ table.data td.slot-cell:focus-visible {
 }
 
 .info-box .ib-icon {
-  width: 28px; height: 28px; flex: 0 0 28px; border-radius: 8px;
+  float: left;
+  margin-right: 11px;
+  width: 28px; height: 28px; border-radius: 8px;
   display: grid; place-items: center;
 }
 

@@ -139,7 +139,7 @@ export function AbsensiSesi() {
             <div className="info-box amber">
               <span className="ib-icon tone-amber"><Icon name="calendar" size={15} /></span>
               {kelasTanpaJadwal
-                ? `Jadwal ${kelas} belum tersedia. Kelas 10 dan 11 belum memakai absensi per jam karena jadwalnya belum disusun.`
+                ? `Jadwal ${kelas} belum tersedia untuk tanggal ini.`
                 : "Tidak ada jam pelajaran pada tanggal ini (akhir pekan). Pilih tanggal hari sekolah."}
             </div>
           </div>
