@@ -1,4 +1,5 @@
 import type { DB, Kategori, StatusAbsen, StatusGuru, StatusSesi, Student } from "../types";
+import { KELAS_SISWA } from "../data/kelas";
 
 export const HARI = ["Minggu", "Senin", "Selasa", "Rabu", "Kamis", "Jumat", "Sabtu"];
 export const BULAN = [
@@ -127,7 +128,7 @@ export function poinStatus(poin: number): PoinStatus {
 }
 
 export function kelasList(db: DB) {
-  return Array.from(new Set(db.students.map((s) => s.kelas))).sort();
+  return Array.from(new Set([...KELAS_SISWA, ...db.students.map((s) => s.kelas)])).sort();
 }
 
 export function studentById(db: DB, id: string) {

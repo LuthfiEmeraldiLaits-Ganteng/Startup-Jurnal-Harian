@@ -1,5 +1,5 @@
 import { Fragment } from "react";
-import { Badge, Icon } from "./ui";
+import { Badge, EmptyState, Icon } from "./ui";
 import { useStore } from "../store";
 import {
   HARI_JADWAL, ISTIRAHAT, JAM_WAKTU, guruUntuk, jadwalKelas, kategoriMapel,
@@ -20,6 +20,17 @@ export function JadwalTable({
 }) {
   const { db } = useStore();
   const jadwal = jadwalKelas(kelas);
+  const adaJadwal = HARI_JADWAL.some((hari) => (jadwal[hari]?.length ?? 0) > 0);
+
+  if (!adaJadwal) {
+    return (
+      <EmptyState
+        icon="calendar"
+        title="Jadwal belum tersedia"
+        sub="Jadwal kelas 10 dan 11 belum ditampilkan agar tidak bentrok dengan kelas 12."
+      />
+    );
+  }
 
   return (
     <div className="table-wrap">

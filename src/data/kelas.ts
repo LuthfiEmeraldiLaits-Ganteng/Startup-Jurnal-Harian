@@ -1,13 +1,23 @@
-/** Struktur jurusan: 4 jurusan, masing-masing 3 kelas (30 murid per kelas). */
-export const JURUSAN: Array<{ nama: string; huruf: string[] }> = [
-  { nama: "RPL", huruf: ["A", "B", "C"] },
-  { nama: "TJKT", huruf: ["D", "E", "F"] },
-  { nama: "DKV", huruf: ["G", "H", "I"] },
-  { nama: "TKR", huruf: ["J", "K", "L"] },
+import { SISWA_PER_KELAS } from "./siswa";
+
+/** Kelas 12: satu-satunya kelas yang punya jadwal terkoordinasi. */
+export const KELAS_JADWAL: string[] = [
+  "XII-A",
+  "XII-B",
+  "XII-C",
+  "XII-D",
+  "XII-E",
+  "XII-F",
+  "XII-G",
+  "XII-H",
+  "XII-I",
+  "XII-J",
+  "XII-K",
+  "XII-L",
 ];
 
-export const KELAS_LIST: string[] = JURUSAN.flatMap((j) =>
-  j.huruf.map((h) => `${j.nama} ${h}`),
-);
-
-export const MURID_PER_KELAS = 30;
+/**
+ * Semua kelas dari roster Excel. Urutan mengikuti kunci `SISWA_PER_KELAS`
+ * (XII dulu) agar ID siswa kelas 12 tetap stabil.
+ */
+export const KELAS_SISWA: string[] = Object.keys(SISWA_PER_KELAS);

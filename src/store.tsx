@@ -6,17 +6,18 @@ import type {
   DB, Journal, Session, StatusAbsen, StatusGuru, StatusSesi, Violation,
 } from "./types";
 import { MAPEL_TAMBAHAN_GURU, akunSeed, createSeed, guruSeed } from "./data/seed";
+import { KELAS_SISWA } from "./data/kelas";
 import { MAPEL_KIK, MAPEL_LAMA } from "./data/mapel";
 import { hariJadwal, jadwalKelas } from "./lib/jadwal";
 import { idbGet, idbSet } from "./lib/idb";
 
-const DB_KEY = "smktth-jurnal-db-v9";
-const DB_UPDATED_KEY = "smktth-jurnal-updated-at";
 /**
- * Kunci versi lama. Hanya dibaca bila kunci terbaru belum ada, dan tidak pernah
- * dihapus: jurnal, absensi, dan pelanggaran yang sudah diisi tetap utuh.
+ * Database v12 memakai roster Excel. Data v11 dibaca sekali karena roster dan
+ * ID-nya sama. Kunci yang lebih lama tidak dibaca karena ID siswa berbeda.
  */
-const DB_KEYS_LAMA = ["smktth-jurnal-db-v8", "smktth-jurnal-db-v7"];
+const DB_KEY = "smktth-jurnal-db-v12";
+const DB_KEY_SEBELUMNYA = "smktth-jurnal-db-v11";
+const DB_UPDATED_KEY = "smktth-jurnal-updated-at";
 
 /** Isian awal form jurnal saat dibuat dari satu jam pada jadwal kelas. */
 export interface JournalDraft {
@@ -129,17 +130,22 @@ function selaraskanNamaMapel(db: DB): { db: DB; diubah: number } {
  */
 function selaraskanGuru(db: DB): { db: DB; diubah: number } {
   let diubah = 0;
-  const teachers = db.teachers.map((t) => {
-    const tambahan = MAPEL_TAMBAHAN_GURU[t.id];
-    if (!tambahan?.length) return t;
-    const ada = new Set(t.mapelLain ?? []);
-    const kurang = tambahan.filter((m) => !ada.has(m));
-    if (!kurang.length) return t;
-    diubah += 1;
-    return { ...t, mapelLain: [...(t.mapelLain ?? []), ...kurang] };
-  });
+  const seed = guruSeed();
+  const idSeed = new Set(seed.map((g) => g.id));
+  const teachers = db.teachers
+    .filter((t) => idSeed.has(t.id))
+    .map((t) => {
+      const tambahan = MAPEL_TAMBAHAN_GURU[t.id];
+      if (!tambahan?.length) return t;
+      const ada = new Set(t.mapelLain ?? []);
+      const kurang = tambahan.filter((m) => !ada.has(m));
+      if (!kurang.length) return t;
+      diubah += 1;
+      return { ...t, mapelLain: [...(t.mapelLain ?? []), ...kurang] };
+    });
+  if (teachers.length !== db.teachers.length) diubah += 1;
   const ada = new Set(teachers.map((t) => t.id));
-  for (const guru of guruSeed()) {
+  for (const guru of seed) {
     if (ada.has(guru.id)) continue;
     teachers.push(guru);
     diubah += 1;
@@ -154,13 +160,14 @@ function selaraskanAkun(db: DB): { db: DB; diubah: number } {
 
   // Migrasi akun demo lama (Aditya) ke Luthfi hanya jika masih akun demo asli.
   const akunLama = accounts.find((a) => a.id === "a2");
+  const luthfi = db.students.find((s) => s.nama === "LUTHFI EMERALDI LAITS");
   if (akunLama && akunLama.email === "aditya@smktth.sch.id" && akunLama.refId === "s1") {
     akunLama.email = "luthfi@smktth.sch.id";
-    akunLama.refId = "s73";
+    akunLama.refId = luthfi?.id ?? akunLama.refId;
     diubah += 1;
   }
   if (!ada.has("a2")) {
-    const baru = akunSeed().find((a) => a.id === "a2");
+    const baru = akunSeed(db.students).find((a) => a.id === "a2");
     if (baru) {
       accounts.push(baru);
       diubah += 1;
@@ -168,7 +175,7 @@ function selaraskanAkun(db: DB): { db: DB; diubah: number } {
   }
 
   // Tambah akun demo baru tanpa menimpa akun yang sudah ada.
-  for (const a of akunSeed()) {
+  for (const a of akunSeed(db.students)) {
     if (a.id === "a2" || ada.has(a.id)) continue;
     accounts.push(a);
     diubah += 1;
@@ -194,11 +201,12 @@ function loadDB(): DB {
     return db;
   }
 
-  for (const key of DB_KEYS_LAMA) {
-    const lama = parseDB(localStorage.getItem(key));
-    if (!lama) continue;
-    const { db } = selaraskanDB(lama);
-    // Simpan ke kunci terbaru, kunci lama dibiarkan agar tidak ada data hilang.
+  const sebelumnya = parseDB(localStorage.getItem(DB_KEY_SEBELUMNYA));
+  const kelasLama = new Set(sebelumnya?.students.map((s) => s.kelas) ?? []);
+  const rosterSama = kelasLama.size === KELAS_SISWA.length
+    && KELAS_SISWA.every((kelas) => kelasLama.has(kelas));
+  if (sebelumnya && rosterSama) {
+    const { db } = selaraskanDB(sebelumnya);
     localStorage.setItem(DB_KEY, JSON.stringify(db));
     localStorage.setItem(DB_UPDATED_KEY, String(Date.now()));
     return db;

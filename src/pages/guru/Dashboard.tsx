@@ -37,13 +37,11 @@ export function GuruDashboard({ onNavigate }: { onNavigate: (id: string) => void
     .sort((a, b) => b.tanggal.localeCompare(a.tanggal))
     .slice(0, 4);
 
-  const namaPanggilan = guru?.nama.split(",")[0] ?? "Guru";
-
   return (
     <>
       <PageHead
-        title={`Halo, ${namaPanggilan}`}
-        sub="Ringkasan kehadiran, jurnal mengajar, dan kedisiplinan siswa sekolah hari ini."
+        title="Ringkasan Hari Ini"
+        sub={`Kehadiran, jurnal mengajar, dan kedisiplinan siswa per ${fmtTanggal(tanggal)}.`}
         action={
           <>
             <Badge tone="blue">{semester.label} {semester.tahunAjaran}</Badge>

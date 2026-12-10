@@ -42,10 +42,14 @@ export function Login() {
     setError(err);
   };
 
+  const now = new Date();
+  const tahunAwal = now.getMonth() >= 6 ? now.getFullYear() : now.getFullYear() - 1;
+  const tahunAjaran = `${tahunAwal}/${tahunAwal + 1}`;
+  const semester = now.getMonth() >= 6 ? "Ganjil" : "Genap";
+
   return (
     <div className="login">
       <section className="login-art">
-        <div className="login-art-glow" />
         <div className="login-brand">
           <div className="brand-mark brand-mark-lg">
             <img src={logoSmk} alt="Logo SMK Telekomunikasi Tunas Harapan" />
@@ -57,40 +61,50 @@ export function Login() {
         </div>
 
         <div className="login-art-body">
-          <span className="login-eyebrow">Sistem Informasi Sekolah</span>
-          <h1>Jurnal harian,<br />absensi, dan kedisiplinan<br /><em>dalam satu tempat.</em></h1>
-          <p>
-            Catat kegiatan belajar mengajar, pantau kehadiran murid dan guru,
-            serta kelola pelanggaran ringan dan berat secara transparan.
-          </p>
+          <span className="login-doc-label">Buku kerja sekolah</span>
+          <h1>Jurnal Harian</h1>
+          <div className="login-doc-meta">
+            <span>Tahun Ajaran {tahunAjaran}</span>
+            <span>Semester {semester}</span>
+          </div>
 
-          <div className="login-features">
-            <div className="login-feature">
-              <span className="lf-icon"><Icon name="clipboard" size={17} /></span>
-              Absensi murid &amp; guru real-time
+          <div className="login-index" aria-label="Isi jurnal">
+            <div className="login-index-row">
+              <span className="li-no">01</span>
+              <span className="li-title">Jurnal KBM</span>
+              <span className="li-desc">Materi dan kegiatan per kelas</span>
             </div>
-            <div className="login-feature">
-              <span className="lf-icon"><Icon name="book" size={17} /></span>
-              Jurnal KBM per kelas &amp; mapel
+            <div className="login-index-row">
+              <span className="li-no">02</span>
+              <span className="li-title">Absensi</span>
+              <span className="li-desc">Kehadiran murid dan guru</span>
             </div>
-            <div className="login-feature">
-              <span className="lf-icon"><Icon name="shield" size={17} /></span>
-              Poin pelanggaran ringan &amp; berat
+            <div className="login-index-row">
+              <span className="li-no">03</span>
+              <span className="li-title">Kedisiplinan</span>
+              <span className="li-desc">Poin pelanggaran dan tindak lanjut</span>
             </div>
           </div>
+
+          <p className="login-art-note">
+            Catatan harian guru dan murid SMK Telekomunikasi Tunas Harapan.
+          </p>
         </div>
 
         <div className="login-art-foot">
-          <div className="login-stat"><b>{db.students.length}</b><span>Murid terdata</span></div>
-          <div className="login-stat"><b>{db.teachers.length}</b><span>Guru aktif</span></div>
-          <div className="login-stat"><b>{kelasList(db).length}</b><span>Kelas terdata</span></div>
+          <div className="login-foot-label">Rekap data sekolah</div>
+          <div className="login-stats-row">
+            <div className="login-stat"><b>{db.students.length}</b><span>Murid terdata</span></div>
+            <div className="login-stat"><b>{db.teachers.length}</b><span>Guru aktif</span></div>
+            <div className="login-stat"><b>{kelasList(db).length}</b><span>Kelas terdata</span></div>
+          </div>
         </div>
       </section>
 
       <section className="login-panel">
         <div className="login-form-wrap">
-          <div className="login-welcome">Selamat datang kembali</div>
-          <h2>Masuk ke jurnal harian</h2>
+          <div className="login-welcome">Akun sekolah</div>
+          <h2>Masuk ke Jurnal Harian</h2>
           <p className="login-desc">Pilih jenis akun, lalu masukkan email dan kata sandi sekolah.</p>
 
           <div className="role-picker">

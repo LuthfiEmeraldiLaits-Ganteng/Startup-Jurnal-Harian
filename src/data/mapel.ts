@@ -82,14 +82,22 @@ export const GURU_SAMA: string[][] = [
 ];
 
 /**
- * Mapel yang gurunya dibagi paralel per kelompok 6 kelas walau bukan mapel umum.
- * Projek Kreatif dan Kewirausahaan diampu Bu Rini (RPL) dan satu guru lain, jadi
- * tidak ada guru yang mengajar lebih dari satu kelas pada jam yang sama.
+ * Mapel yang dibagi paralel walau bukan mapel umum. Projek Kreatif dan
+ * Kewirausahaan diampu tiga guru, 4 kelas per guru.
  */
 export const MAPEL_GURU_PARALEL = [MAPEL_KIK];
 
+/** Huruf kelas menentukan jurusan. Semua angkatan memakai urutan yang sama. */
+const JURUSAN_PER_HURUF: Record<string, string> = {
+  A: "RPL", B: "RPL", C: "RPL",
+  D: "TJKT", E: "TJKT", F: "TJKT",
+  G: "DKV", H: "DKV", I: "DKV",
+  J: "TKR", K: "TKR", L: "TKR", M: "TKR", N: "TKR",
+};
+
 export function jurusanDariKelas(kelas: string) {
-  return kelas.split(" ")[0] ?? "";
+  const huruf = kelas.split("-")[1];
+  return huruf ? JURUSAN_PER_HURUF[huruf] ?? "" : "";
 }
 
 /** Mapel yang dipelajari satu kelas: umum + pilihan + kejuruan sesuai jurusan. */

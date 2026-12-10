@@ -1,4 +1,4 @@
-const CACHE_NAME = "jurnal-harian-v2";
+const CACHE_NAME = "jurnal-harian-v4";
 const PRECACHE = [
   "/",
   "/index.html",

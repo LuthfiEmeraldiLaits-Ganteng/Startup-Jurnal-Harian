@@ -14,3 +14,4 @@ startup_proposal.md
 convert.ps1
 make_docx.ps1
 ~$*
+.vercel

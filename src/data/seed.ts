@@ -4,56 +4,32 @@ import type {
 } from "../types";
 import { schoolDaysBack, addDays, dayOfWeek } from "../lib/utils";
 import { HARI_JADWAL, jadwalKelas } from "../lib/jadwal";
-import { KELAS_LIST, MURID_PER_KELAS } from "./kelas";
+import { KELAS_SISWA } from "./kelas";
 import { MAPEL_KIK } from "./mapel";
+import { SISWA_PER_KELAS } from "./siswa";
 
 function rand(seed: number) {
   const x = Math.sin(seed * 12.9898) * 43758.5453;
   return x - Math.floor(x);
 }
 
-
-const NAMA_LAKI = [
-  "Aditya", "Bagas", "Cahyo", "Dimas", "Eko",
-  "Fajar", "Gilang", "Hendra", "Ilham", "Joko",
-  "Krisna", "Lukman", "Maulana", "Naufal", "Putra",
-  "Rizky", "Satria", "Taufik", "Umar", "Wahyu",
-];
-
-const NAMA_PEREMPUAN = [
-  "Anisa", "Bunga", "Citra", "Dinda", "Elsa",
-  "Fitri", "Gita", "Hana", "Intan", "Jihan",
-  "Kirana", "Lestari", "Melati", "Nadia", "Oktavia",
-  "Putri", "Rani", "Sinta", "Tiara", "Vina",
-];
-
-const NAMA_BELAKANG = [
-  "Pratama", "Lestari", "Nugroho", "Safitri", "Ramadhan",
-  "Nirmala", "Wijaya", "Permata", "Susilo", "Maharani",
-  "Hakim", "Anggraini", "Arifin", "Rahmawati", "Mahendra",
-  "Bagaskara", "Amelia", "Faruq", "Aprilia", "Saputra",
-  "Sari", "Firmansyah", "Hafizhah", "Kusuma", "Setiawan",
-  "Hidayat", "Wibowo", "Puspita", "Santoso", "Wulandari",
-];
-
 /**
- * Guru pengampu tiap mapel. Mapel kejuruan/pilihan satu guru per mapel; mapel
- * umum dan Projek Kreatif dan Kewirausahaan punya dua guru paralel (6 kelas
- * masing-masing) agar tidak bentrok.
+ * Guru pengampu tiap mapel. Mapel kejuruan/pilihan satu guru per mapel. Mapel
+ * umum dua guru paralel (6 kelas per guru); KIK tiga guru (4 kelas per guru).
  */
 const RAW_TEACHERS: Array<[string, string, string?]> = [
-  ["Rini Kusumawati, S.Kom.", "Coding Web Fullstack", "RPL A"],
-  ["Bagus Setiawan, S.Pd.", "Matematika", "RPL B"],
-  ["Siti Nurhaliza, S.Pd.", "Bahasa Indonesia", "RPL C"],
-  ["Andi Prasetyo, S.Kom.", "Jaringan Komputer", "TJKT D"],
-  ["Dewi Anggraini, S.Pd.", "Bahasa Inggris", "TJKT E"],
-  ["Hendro Wibowo, S.Pd.", "PPKn", "TJKT F"],
-  ["Maya Kartika, S.Ds.", "Desain Grafis", "DKV G"],
-  ["Rizki Hidayat, S.Kom.", "SQL dan Database", "DKV H"],
-  ["Nur Aini, S.Pd.", "Bahasa Jawa", "DKV I"],
-  ["Agus Suryana, S.T.", "Teknik Otomotif", "TKR J"],
-  ["Bayu Prakoso, S.Pd.", "Pemeliharaan Mesin", "TKR K"],
-  ["Lestari Handayani, S.Pd.", "Kelistrikan Otomotif", "TKR L"],
+  ["Rini Kusumawati, S.Kom.", "Coding Web Fullstack", "XII-A"],
+  ["Bagus Setiawan, S.Pd.", "Matematika", "XII-B"],
+  ["Siti Nurhaliza, S.Pd.", "Bahasa Indonesia", "XII-C"],
+  ["Andi Prasetyo, S.Kom.", "Jaringan Komputer", "XII-D"],
+  ["Dewi Anggraini, S.Pd.", "Bahasa Inggris", "XII-E"],
+  ["Hendro Wibowo, S.Pd.", "PPKn", "XII-F"],
+  ["Maya Kartika, S.Ds.", "Desain Grafis", "XII-G"],
+  ["Rizki Hidayat, S.Kom.", "SQL dan Database", "XII-H"],
+  ["Nur Aini, S.Pd.", "Bahasa Jawa", "XII-I"],
+  ["Agus Suryana, S.T.", "Teknik Otomotif", "XII-J"],
+  ["Bayu Prakoso, S.Pd.", "Pemeliharaan Mesin", "XII-K"],
+  ["Lestari Handayani, S.Pd.", "Kelistrikan Otomotif", "XII-L"],
   ["Fajar Nugraha, S.Kom.", "Analisis Codingan"],
   ["Intan Permatasari, S.Kom.", "Membuat Game"],
   ["Dimas Aryo, S.Kom.", "Membuat Jaringan IoT"],
@@ -126,70 +102,25 @@ export const POIN_JENIS: Record<string, number> = {
   "Mengakses konten terlarang": 75,
 };
 
-/** Daftar murid asli kelas RPL C (tanpa kolom sesi & ruang). */
-const MURID_RPL_C: Array<[number, string, "L" | "P"]> = [
-  [1, "ABDILLAH", "L"],
-  [2, "ABRAHAM RAINHARD TAN MAAMEA", "L"],
-  [3, "ADHITYA DAVIN NUGROHO", "L"],
-  [4, "AKMAL WIDO RIZQY RAMADHANI", "L"],
-  [5, "APRIL FAIRUZ MAZAYA", "L"],
-  [6, "ASYKAR AURISANG JATI", "L"],
-  [7, "DANIAL MUJTABA", "L"],
-  [8, "DWI FEBRYANNO NUR SUDIARTOK", "L"],
-  [9, "FELIX SUTIKNO", "L"],
-  [10, "GABRIEL CHRISTIAN JAVASECKA", "L"],
-  [11, "HIDAYAT NUR WAHID", "L"],
-  [12, "JASONNIE GRACE CHRISTIAN.JR", "L"],
-  [13, "LUTHFI EMERALDI LAITS", "L"],
-  [14, "MUHAMMAD ASLAM AL HAFIZH", "L"],
-  [15, "MUHAMMAD HAIKAL ADZMY", "L"],
-  [16, "MUHAMMAD RIFFAT RIZQULLAH", "L"],
-  [17, "MUHAMMAD RIZAL KAISAR FIRDAUS", "L"],
-  [18, "MUSSHOFA WILDAN SATRIA WICAKS", "L"],
-  [19, "NATHANAEL PUTRA PRASETYA", "L"],
-  [20, "ROYAN FELIX GIAN HASANI", "L"],
-  [21, "SILVIA", "P"],
-  [22, "YOSEA KRISTIAWAN", "L"],
-  [23, "ZUFAR SADIY", "L"],
-];
 
-function namaMurid(kelasIndex: number, posisi: number) {
-  const gender: "L" | "P" = posisi % 2 === 0 ? "L" : "P";
-  const depan = (gender === "L" ? NAMA_LAKI : NAMA_PEREMPUAN)[Math.floor(posisi / 2) % 20];
-  const belakang = NAMA_BELAKANG[(kelasIndex * 7 + posisi) % NAMA_BELAKANG.length];
-  return { nama: `${depan} ${belakang}`, gender };
-}
-
-export function akunSeed(): Account[] {
+export function akunSeed(students?: Student[]): Account[] {
+  const idSiswa = (nama: string, cadangan: string) =>
+    students?.find((s) => s.nama === nama)?.id ?? cadangan;
   return [
     { id: "a1", email: "rini@smktth.sch.id", password: "guru123", role: "guru", refId: "t1" },
-    { id: "a2", email: "luthfi@smktth.sch.id", password: "murid123", role: "murid", refId: "s73" },
-    { id: "a3", email: "hidayat@smktth.sch.id", password: "murid123", role: "murid", refId: "s71" },
-    { id: "a4", email: "jasonnie@smktth.sch.id", password: "murid123", role: "murid", refId: "s72" },
-    { id: "a5", email: "nathanael@smktth.sch.id", password: "murid123", role: "murid", refId: "s79" },
+    { id: "a2", email: "luthfi@smktth.sch.id", password: "murid123", role: "murid", refId: idSiswa("LUTHFI EMERALDI LAITS", "s73") },
+    { id: "a3", email: "hidayat@smktth.sch.id", password: "murid123", role: "murid", refId: idSiswa("HIDAYAT NUR WAHID", "s71") },
+    { id: "a4", email: "jasonnie@smktth.sch.id", password: "murid123", role: "murid", refId: idSiswa("JASONNIE GRACE CHRISTIAN.JR", "s72") },
+    { id: "a5", email: "nathanael@smktth.sch.id", password: "murid123", role: "murid", refId: idSiswa("NATHANAEL PUTRA PRASETYA", "s79") },
   ];
 }
 
 export function createSeed(): DB {
   const students: Student[] = [];
-  KELAS_LIST.forEach((kelas, kelasIndex) => {
-    if (kelas === "RPL C") {
-      MURID_RPL_C.forEach(([noAbsen, nama, gender], posisi) => {
-        const nomor = kelasIndex * MURID_PER_KELAS + posisi;
-        students.push({
-          id: `s${nomor + 1}`,
-          nis: `2425${String(1001 + nomor)}`,
-          nama,
-          kelas,
-          gender,
-          noAbsen,
-        });
-      });
-      return;
-    }
-    for (let posisi = 0; posisi < MURID_PER_KELAS; posisi += 1) {
-      const nomor = kelasIndex * MURID_PER_KELAS + posisi;
-      const { nama, gender } = namaMurid(kelasIndex, posisi);
+  let nomor = 0;
+  for (const kelas of KELAS_SISWA) {
+    const daftar = SISWA_PER_KELAS[kelas] ?? [];
+    for (const [posisi, { nama, gender }] of daftar.entries()) {
       students.push({
         id: `s${nomor + 1}`,
         nis: `2425${String(1001 + nomor)}`,
@@ -198,12 +129,13 @@ export function createSeed(): DB {
         gender,
         noAbsen: posisi + 1,
       });
+      nomor += 1;
     }
-  });
+  }
 
   const teachers = guruSeed();
 
-  const accounts = akunSeed();
+  const accounts = akunSeed(students);
 
   const days = schoolDaysBack(9);
   const studentAttendance: StudentAttendance[] = [];
@@ -258,7 +190,7 @@ export function createSeed(): DB {
 
   // Absensi per jam pelajaran mengikuti jadwal, untuk kelas RPL A (2 hari terakhir).
   const sessionAttendance: SessionAttendance[] = [];
-  const siswaRplA = students.filter((s) => s.kelas === "RPL A");
+  const siswaRplA = students.filter((s) => s.kelas === "XII-A");
   const catatanSesi: Partial<Record<StatusSesi, string[]>> = {
     terlambat: ["Terlambat 10 menit", "Terlambat 15 menit, sudah ditegur"],
     izin: ["Keperluan keluarga", "Mengikuti lomba"],
@@ -268,7 +200,7 @@ export function createSeed(): DB {
 
   days.slice(-2).forEach((tanggal, di) => {
     const hari = HARI_JADWAL[dayOfWeek(tanggal) - 1];
-    const jadwalHari = hari ? jadwalKelas("RPL A")[hari] ?? [] : [];
+    const jadwalHari = hari ? jadwalKelas("XII-A")[hari] ?? [] : [];
     jadwalHari.slice(0, 8).forEach((mapel, jam) => {
       siswaRplA.forEach((s, si) => {
         const r = rand(di * 31 + jam * 17 + si * 5 + 3);
@@ -281,7 +213,7 @@ export function createSeed(): DB {
         sessionAttendance.push({
           id: `ss-${tanggal}-${jam + 1}-${s.id}`,
           tanggal,
-          kelas: "RPL A",
+          kelas: "XII-A",
           jamKe: String(jam + 1),
           mapel,
           studentId: s.id,
@@ -298,7 +230,7 @@ export function createSeed(): DB {
       id: "j1",
       tanggal: journalDates[2],
       jamKe: "1 - 2",
-      kelas: "RPL A",
+      kelas: "XII-A",
       mapel: "Coding Web Fullstack",
       materi: "Algoritma dan pemrograman dasar",
       kegiatan: "Praktik menulis pseudocode sederhana, diskusi kelompok 4 orang, lalu presentasi alur program.",
@@ -311,7 +243,7 @@ export function createSeed(): DB {
       id: "j2",
       tanggal: journalDates[2],
       jamKe: "3 - 4",
-      kelas: "TJKT D",
+      kelas: "XII-D",
       mapel: "Jaringan Komputer",
       materi: "Konfigurasi VLAN pada switch",
       kegiatan: "Demonstrasi konfigurasi VLAN, siswa melakukan praktik berpasangan di lab jaringan.",
@@ -324,7 +256,7 @@ export function createSeed(): DB {
       id: "j3",
       tanggal: journalDates[1],
       jamKe: "1 - 2",
-      kelas: "RPL B",
+      kelas: "XII-B",
       mapel: "Matematika",
       materi: "Barisan dan deret aritmetika",
       kegiatan: "Penjelasan rumus, latihan soal bertingkat, lalu pembahasan bersama di papan tulis.",
@@ -336,7 +268,7 @@ export function createSeed(): DB {
       id: "j4",
       tanggal: journalDates[1],
       jamKe: "5 - 6",
-      kelas: "DKV G",
+      kelas: "XII-G",
       mapel: "Desain Grafis",
       materi: "Prinsip tata letak dan tipografi",
       kegiatan: "Studi kasus poster sekolah, siswa membuat sketsa tata letak di kertas kerja.",
@@ -348,7 +280,7 @@ export function createSeed(): DB {
       id: "j5",
       tanggal: journalDates[0],
       jamKe: "3 - 4",
-      kelas: "TKR J",
+      kelas: "XII-J",
       mapel: "Teknik Otomotif",
       materi: "Identifikasi komponen mesin bensin",
       kegiatan: "Demonstrasi pembongkaran komponen, siswa mengidentifikasi bagian mesin secara berkelompok.",

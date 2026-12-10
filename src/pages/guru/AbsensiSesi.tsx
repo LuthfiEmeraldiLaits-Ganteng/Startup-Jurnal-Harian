@@ -20,6 +20,7 @@ export function AbsensiSesi() {
   const hari = hariJadwal(tanggal);
   const mapelHari = hari ? jadwalKelas(kelas)[hari] ?? [] : [];
   const mapel = mapelHari[Number(jam) - 1] ?? "";
+  const kelasTanpaJadwal = Boolean(hari) && mapelHari.length === 0;
   const guruPengampu = guruUntuk(db.teachers, kelas, mapel)?.nama;
   const siswa = useMemo(() => studentsOfKelas(db, kelas), [db, kelas]);
 
@@ -137,7 +138,9 @@ export function AbsensiSesi() {
           <div className="card-body">
             <div className="info-box amber">
               <span className="ib-icon tone-amber"><Icon name="calendar" size={15} /></span>
-              Tidak ada jam pelajaran pada tanggal ini (akhir pekan). Pilih tanggal hari sekolah.
+              {kelasTanpaJadwal
+                ? `Jadwal ${kelas} belum tersedia. Kelas 10 dan 11 belum memakai absensi per jam karena jadwalnya belum disusun.`
+                : "Tidak ada jam pelajaran pada tanggal ini (akhir pekan). Pilih tanggal hari sekolah."}
             </div>
           </div>
         ) : (

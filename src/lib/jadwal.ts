@@ -2,7 +2,7 @@ import {
   GURU_SAMA, KURIKULUM, MAPEL_GURU_PARALEL, MAPEL_KIK, MAPEL_UMUM, jamMapelKejuruan,
   jurusanDariKelas,
 } from "../data/mapel";
-import { KELAS_LIST } from "../data/kelas";
+import { KELAS_JADWAL } from "../data/kelas";
 import { addDays, dayOfWeek, tanggalSekolahTerakhir } from "./utils";
 
 export const HARI_JADWAL = ["Senin", "Selasa", "Rabu", "Kamis", "Jumat"];
@@ -88,12 +88,12 @@ export function kategoriMapel(kelas: string, mapel: string): KategoriMapel {
 }
 
 /**
- * Kelas dibagi dua kelompok menurut urutan `KELAS_LIST` (6 kelas pertama dan 6
+ * Kelas dibagi dua kelompok menurut urutan `KELAS_JADWAL` (6 kelas pertama dan 6
  * berikutnya). Tiap mapel umum punya dua guru paralel, satu untuk tiap kelompok,
  * sehingga 12 kelas tidak berebut satu guru pada jam yang sama.
  */
 export function guruKelompok(kelas: string) {
-  return KELAS_LIST.indexOf(kelas) < KELAS_LIST.length / 2 ? 0 : 1;
+  return KELAS_JADWAL.indexOf(kelas) < KELAS_JADWAL.length / 2 ? 0 : 1;
 }
 
 /**
@@ -106,7 +106,7 @@ function indeksParalel(kelas: string, mapel: string) {
   if (!dibagi) return 0;
   // Projek Kreatif dan Kewirausahaan dibagi ke 3 guru, 4 kelas per guru.
   if (mapel === MAPEL_KIK) {
-    return Math.floor(KELAS_LIST.indexOf(kelas) / 4);
+    return Math.floor(KELAS_JADWAL.indexOf(kelas) / 4);
   }
   return guruKelompok(kelas);
 }
@@ -175,7 +175,7 @@ function kejuruanPekan(kelas: string) {
   );
   return jam + JAM_PILIHAN;
 }
-const KELOMPOK = KELAS_LIST.length / 2;
+const KELOMPOK = KELAS_JADWAL.length / 2;
 
 /** Jumlah jam tiap mapel dalam satu pekan untuk satu kelas (total 48 jam). */
 function totalMapel(kelas: string) {
@@ -226,7 +226,7 @@ export function susunPekan(seed: number): Record<string, Record<string, string[]
   const rnd = acak(seed);
   const sisa: Record<string, Record<string, number>> = {};
   const jadwal: Record<string, Record<string, string[]>> = {};
-  KELAS_LIST.forEach((kelas) => {
+  KELAS_JADWAL.forEach((kelas) => {
     sisa[kelas] = totalMapel(kelas);
     jadwal[kelas] = {};
   });
@@ -237,7 +237,7 @@ export function susunPekan(seed: number): Record<string, Record<string, string[]
     const pola: Record<string, boolean[]> = {};
     const perHari: Record<string, Record<string, number>> = {};
 
-    KELAS_LIST.forEach((kelas, ki) => {
+    KELAS_JADWAL.forEach((kelas, ki) => {
       const kejuruan = slotKejuruan(kelas, ki, hariKe);
       pola[kelas] = Array.from({ length: kapasitas }, (_, slot) => !kejuruan.has(slot));
       perHari[kelas] = {};
@@ -286,11 +286,11 @@ export function susunPekan(seed: number): Record<string, Record<string, string[]
         return false;
       };
 
-      for (const kelas of KELAS_LIST) {
+      for (const kelas of KELAS_JADWAL) {
         if (!kelasKeKunci.has(kelas) && !cocokkan(kelas, new Set())) return false;
       }
 
-      KELAS_LIST.forEach((kelas) => {
+      KELAS_JADWAL.forEach((kelas) => {
         const mapel = kelasKeMapel.get(kelas) ?? "";
         sisa[kelas][mapel] -= 1;
         perHari[kelas][mapel] = (perHari[kelas][mapel] ?? 0) + 1;
@@ -300,7 +300,7 @@ export function susunPekan(seed: number): Record<string, Record<string, string[]
     };
 
     if (!isiSlot(0)) return null;
-    KELAS_LIST.forEach((kelas) => { jadwal[kelas][hari] = hasilHari[kelas]; });
+    KELAS_JADWAL.forEach((kelas) => { jadwal[kelas][hari] = hasilHari[kelas]; });
   }
 
   return jadwal;
@@ -357,11 +357,16 @@ function bangunJadwal() {
       return hasil;
     }
   }
-  cacheJadwal = Object.fromEntries(KELAS_LIST.map((kelas) => [kelas, susunDasar(kelas)]));
+  cacheJadwal = Object.fromEntries(KELAS_JADWAL.map((kelas) => [kelas, susunDasar(kelas)]));
   return cacheJadwal;
 }
 
 /** Jadwal pekanan satu kelas (disusun global agar tidak ada guru yang bentrok). */
 export function jadwalKelas(kelas: string): Record<string, string[]> {
+  // Jadwal kelas 10 dan 11 belum disusun bersama kelas 12.
+  // Kosongkan dulu agar tidak ada guru yang tampil mengajar di dua kelas sekaligus.
+  if (!KELAS_JADWAL.includes(kelas)) {
+    return Object.fromEntries(HARI_JADWAL.map((hari) => [hari, []]));
+  }
   return bangunJadwal()[kelas] ?? susunDasar(kelas);
 }

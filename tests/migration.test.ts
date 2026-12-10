@@ -35,9 +35,10 @@ test("migrasi akun demo lama menjadi Luthfi", () => {
 
   const { db: hasil } = selaraskanDB(lama);
   const a2 = hasil.accounts.find((a) => a.id === "a2");
+  const luthfi = db.students.find((s) => s.nama === "LUTHFI EMERALDI LAITS");
 
   expect(a2?.email).toBe("luthfi@smktth.sch.id");
-  expect(a2?.refId).toBe("s73");
+  expect(a2?.refId).toBe(luthfi?.id);
   expect(hasil.accounts.some((a) => a.id === "a3")).toBe(true);
   expect(hasil.accounts.some((a) => a.id === "a4")).toBe(true);
   expect(hasil.accounts.some((a) => a.id === "a5")).toBe(true);

@@ -6,7 +6,7 @@
   "scripts": {
     "dev": "bun server.ts",
     "clean": "bun -e \"require('fs').rmSync('dist',{recursive:true,force:true})\"",
-    "build": "bun run clean && tsc --noEmit && bun build ./index.html --outdir dist && cp sw.js dist/sw.js && bun -e \"require('fs').cpSync('public/icons','dist/icons',{recursive:true})\"",
+    "build": "bun run clean && tsc --noEmit && bun build ./index.html --outdir dist && cp sw.js dist/sw.js && cp manifest.webmanifest dist/manifest.webmanifest && bun -e \"require('fs').cpSync('public/icons','dist/icons',{recursive:true})\"",
     "typecheck": "tsc --noEmit",
     "start": "bun server.ts"
   },
