@@ -1799,3 +1799,365 @@ table.data td.slot-cell:focus-visible { outline: 2px solid #9eb4a5; }
   .role-picker { flex-direction: column; }
   .login-art-body h1 { font-size: 30px; }
 }
+
+/* ==========================================================================
+   Arah seni: buku arsip sekolah
+   Lapisan akhir. Fokus pada tipografi, warna, dan detail cetak. Tidak mengubah
+   tata letak, jadi semua aturan responsif di atas tetap berlaku.
+   ========================================================================== */
+
+:root {
+  --bg: #f1ecdf;
+  --surface: #fffdf7;
+  --ink: #1a231d;
+  --ink-soft: #38423b;
+  --muted: #67706a;
+  --muted-2: #8b938c;
+  --line: #e2dac8;
+  --line-strong: #cabfa6;
+  --navy: #12332a;
+  --primary: #1f4d3a;
+  --primary-dark: #14382a;
+  --teal: #3a6654;
+  --amber: #8a6520;
+  --red: #9c3b2c;
+  --violet: #5b4f57;
+  --brass: #b2832f;
+  --brass-soft: #d8c49a;
+  --display: "Fraunces", "Iowan Old Style", Georgia, "Times New Roman", serif;
+}
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  background-color: var(--bg);
+  background-image:
+    radial-gradient(circle at 18% -10%, rgba(178, 131, 47, 0.07), transparent 42%),
+    radial-gradient(circle at 92% 108%, rgba(18, 51, 42, 0.05), transparent 46%);
+  background-attachment: fixed;
+  font-feature-settings: "kern", "liga";
+}
+
+::selection { background: var(--brass-soft); color: var(--ink); }
+
+h1, h2, h3, h4,
+.brand-name, .page-title, .card-title, .stat-value,
+.login-art-body h1, .login-form-wrap h2, .login-school, .login-stat b,
+.topbar-avatar, .detail-name, .modal-head h3 {
+  font-family: var(--display);
+  font-optical-sizing: auto;
+  letter-spacing: -0.015em;
+}
+
+/* ---- Sidebar: punggung buku ---- */
+
+.sidebar {
+  background: linear-gradient(176deg, #153a2d 0%, #0f2c22 100%);
+  border-right: 3px solid #0a241a;
+}
+
+.sidebar::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 1px;
+  height: 100%;
+  background: linear-gradient(180deg, transparent, rgba(178, 131, 47, 0.55), transparent);
+}
+
+.brand { border-bottom-color: rgba(178, 131, 47, 0.32); }
+
+.brand-name { font-weight: 600; letter-spacing: 0; }
+
+.brand-sub { color: #b9c4b9; letter-spacing: 0.14em; }
+
+.nav-label {
+  color: var(--brass-soft);
+  letter-spacing: 0.22em;
+  font-size: 9px;
+}
+
+.nav-item {
+  border-radius: 0;
+  color: #c9d3c8;
+  position: relative;
+}
+
+.nav-item:hover { background: rgba(255, 255, 255, 0.055); color: #fff; }
+
+.nav-item.active {
+  background: rgba(255, 255, 255, 0.085);
+  color: #fff;
+  border-left: 2px solid var(--brass);
+}
+
+.nav-item.active .nav-dot { background: var(--brass); }
+
+.nav-dot { background: var(--brass); }
+
+.school-card-icon { color: var(--brass-soft); }
+
+.user-avatar { color: #f4ead2; border-color: rgba(178, 131, 47, 0.4); }
+
+/* ---- Topbar & judul halaman ---- */
+
+.topbar {
+  border-bottom: 1px solid var(--line-strong);
+  box-shadow: 0 1px 0 0 rgba(26, 35, 29, 0.05);
+}
+
+.date-chip {
+  border-radius: 0;
+  border-color: var(--line-strong);
+  letter-spacing: 0.02em;
+}
+
+.role-chip { border-radius: 0; border-style: solid; letter-spacing: 0.14em; }
+
+.page-head {
+  position: relative;
+  border-bottom: 1px solid var(--line-strong);
+  padding-bottom: 18px;
+}
+
+.page-head::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -2px;
+  width: 68px;
+  height: 3px;
+  background: var(--brass);
+}
+
+.page-title { font-weight: 600; }
+
+.page-sub { color: var(--muted); }
+
+/* ---- Kartu & kepala kartu ---- */
+
+.card {
+  border-radius: 2px;
+  border-color: var(--line-strong);
+  box-shadow: 2px 2px 0 0 rgba(26, 35, 29, 0.035);
+  background: var(--surface);
+}
+
+.card-head {
+  background: #faf6ea;
+  border-bottom: 1px solid var(--line);
+  padding: 14px 18px 12px;
+}
+
+.card-title {
+  position: relative;
+  padding-left: 14px;
+  font-weight: 600;
+}
+
+.card-title::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.32em;
+  width: 4px;
+  height: 0.82em;
+  background: var(--brass);
+}
+
+.card-sub { letter-spacing: 0.01em; }
+
+/* ---- Statistik: lembar rekapitulasi ---- */
+
+.stat-grid {
+  border-radius: 2px;
+  border-color: var(--line-strong);
+  box-shadow: 2px 2px 0 0 rgba(26, 35, 29, 0.035);
+}
+
+.stat { background: var(--surface); }
+
+.stat-icon { opacity: 0.9; }
+
+.stat-label { color: var(--muted); letter-spacing: 0.16em; }
+
+.stat-value { font-weight: 500; letter-spacing: -0.02em; }
+
+.stat-note { letter-spacing: 0.01em; }
+
+/* ---- Tombol ---- */
+
+.btn {
+  border-radius: 2px;
+  background: #efe9dc;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}
+
+.btn-primary {
+  background: var(--primary);
+  color: #fdfbf5;
+  box-shadow: inset 0 -2px 0 rgba(0, 0, 0, 0.16);
+}
+
+.btn-primary:hover { background: var(--primary-dark); }
+
+.btn-soft {
+  background: #e9efe4;
+  border-color: #cdd9c7;
+  color: #244a37;
+}
+
+.btn-soft:hover { background: #dfe8d9; }
+
+.btn-ghost { border-color: var(--line-strong); }
+
+.btn-ghost:hover { background: #f4eeda; }
+
+.btn-danger { border-radius: 2px; }
+
+.btn:focus-visible,
+.icon-btn:focus-visible {
+  outline: 2px solid var(--brass);
+  outline-offset: 2px;
+}
+
+/* ---- Formulir ---- */
+
+input[type="text"], input[type="email"], input[type="password"], input[type="date"],
+input[type="number"], input[type="search"], select, textarea {
+  border-radius: 2px;
+  background: #fffdf7;
+  border-color: var(--line-strong);
+}
+
+input:focus, select:focus, textarea:focus {
+  border-color: var(--brass);
+  box-shadow: 0 0 0 2px rgba(178, 131, 47, 0.18);
+}
+
+.field-label { letter-spacing: 0.12em; color: var(--muted); }
+
+/* ---- Tabel ---- */
+
+table.data th {
+  background: transparent;
+  border-bottom: 2px solid var(--ink);
+  color: var(--ink-soft);
+  letter-spacing: 0.12em;
+  font-size: 9.5px;
+  padding-top: 8px;
+  padding-bottom: 8px;
+}
+
+table.data td { border-bottom: 1px solid var(--line); }
+
+table.data tbody tr:hover { background: #f8f3e6; }
+
+table.data tr.jadwal-break td {
+  background: #f3eddd;
+  border-bottom: 1px solid var(--line);
+  letter-spacing: 0.1em;
+}
+
+/* ---- Lencana: seperti stempel ---- */
+
+.badge {
+  border-radius: 0;
+  letter-spacing: 0.11em;
+  font-weight: 700;
+  padding: 3px 8px;
+}
+
+/* ---- Info box, kartu pelanggaran, detail ---- */
+
+.info-box {
+  border-radius: 0;
+  border-left: 3px solid var(--line-strong);
+  background: #f7f1e2;
+}
+
+.info-box.green { border-left-color: #3f6b4f; }
+.info-box.amber { border-left-color: var(--brass); }
+.info-box.red { border-left-color: var(--red); }
+.info-box.blue { border-left-color: #4a6b61; }
+
+.ib-icon { border-radius: 0 !important; }
+
+.violation-card, .subject-item, .detail-hero, .mini-stat { border-radius: 2px; }
+
+.journal-note { border-radius: 0; border-left: 3px solid var(--brass); }
+
+.avatar { border-radius: 2px; }
+
+.seg { border-radius: 2px; }
+.seg-btn { border-radius: 0; }
+
+.progress { border-radius: 0; background: #e6decb; }
+.progress-fill { border-radius: 0; }
+
+.chart-bar { border-radius: 0; }
+
+/* ---- Kosong, modal, toast ---- */
+
+.empty-icon { border-radius: 2px; background: #f2ecdd; color: var(--muted); }
+
+.modal { border-radius: 2px; border: 1px solid var(--line-strong); }
+.modal-head { border-bottom: 1px solid var(--line); }
+.modal-foot { border-radius: 0 0 2px 2px; background: #f7f1e2; }
+
+.toast { border-radius: 2px; background: var(--navy); }
+
+/* ---- Login ---- */
+
+.login-art {
+  background:
+    repeating-linear-gradient(0deg, transparent, transparent 35px, rgba(240, 230, 204, 0.045) 35px, rgba(240, 230, 204, 0.045) 36px),
+    radial-gradient(circle at 85% 12%, rgba(178, 131, 47, 0.16), transparent 40%),
+    #12332a;
+}
+
+.login-doc-label { letter-spacing: 0.26em; }
+
+.login-art-body h1 { font-weight: 500; }
+
+.login-index-row { border-bottom-color: rgba(240, 230, 204, 0.12); }
+
+.li-no { font-family: var(--display); }
+
+.login-form-wrap {
+  border-radius: 2px;
+  border: 1px solid var(--line-strong);
+  border-top: 3px solid var(--brass);
+  box-shadow: 2px 2px 0 0 rgba(26, 35, 29, 0.04);
+}
+
+.login-form-wrap h2 { font-weight: 500; }
+
+.role-card { border-radius: 0; }
+
+.role-card.selected { box-shadow: inset 3px 0 0 var(--brass); border-color: var(--brass); }
+
+.role-check { border-radius: 0; background: var(--brass); }
+
+.login-error { border-radius: 0; }
+
+.demo-box { border-radius: 0; background: #f7f1e2; }
+
+.demo-tag { border-radius: 0; }
+
+.login-legal { letter-spacing: 0.02em; }
+
+/* ---- Detail kecil ---- */
+
+.app-foot { letter-spacing: 0.02em; }
+
+.fill-note { border-radius: 0; border-left: 3px solid #7c9885; }
+
+.link-muted { text-underline-offset: 3px; }
+
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-thumb { background: #cfc3a8; border: 2px solid var(--bg); border-radius: 0; }
+::-webkit-scrollbar-thumb:hover { background: var(--brass); }
+::-webkit-scrollbar-track { background: transparent; }
