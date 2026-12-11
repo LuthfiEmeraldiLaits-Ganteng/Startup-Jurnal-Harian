@@ -86,7 +86,7 @@ export function JadwalSayaPage() {
           />
         ) : (
           <div className="table-wrap">
-            <table className="data">
+            <table className="data stack-mobile schedule-stack">
               <thead>
                 <tr>
                   <th style={{ width: 106 }}>Jam</th>
@@ -101,7 +101,7 @@ export function JadwalSayaPage() {
               <tbody>
                 {JAM_WAKTU.map((waktu, indeksJam) => (
                   <Fragment key={waktu.jam}>
-                    <tr>
+                    <tr className={HARI_JADWAL.some((h) => jadwalSaya[`${h}-${waktu.jam}`]?.length) ? undefined : "schedule-empty"}>
                       <td className="nowrap">
                         <div className="cell-name">Jam {waktu.jam}</div>
                         <div className="cell-sub num">{waktu.mulai}–{waktu.selesai}</div>
@@ -109,7 +109,7 @@ export function JadwalSayaPage() {
                       {HARI_JADWAL.map((hari, hariKe) => {
                         if (indeksJam >= JAM_HARI[hariKe]) {
                           return (
-                            <td key={hari} className="txt-muted" style={{ textAlign: "center" }}>
+                            <td key={hari} className="txt-muted slot-empty" data-label={hari} style={{ textAlign: "center" }}>
                               —
                             </td>
                           );
@@ -117,13 +117,13 @@ export function JadwalSayaPage() {
                         const entri = jadwalSaya[`${hari}-${waktu.jam}`];
                         if (!entri?.length) {
                           return (
-                            <td key={hari} className="txt-muted" style={{ textAlign: "center" }}>
+                            <td key={hari} className="txt-muted slot-empty" data-label={hari} style={{ textAlign: "center" }}>
                               <span className="txt-small">Kosong</span>
                             </td>
                           );
                         }
                         return (
-                          <td key={hari}>
+                          <td key={hari} data-label={hari}>
                             {entri.map((e) => {
                               const kategori = kategoriMapel(e.kelas, e.mapel);
                               return (

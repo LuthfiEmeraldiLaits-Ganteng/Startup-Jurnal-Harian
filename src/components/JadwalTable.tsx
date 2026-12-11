@@ -33,7 +33,7 @@ export function JadwalTable({
 
   return (
     <div className="table-wrap">
-      <table className="data">
+      <table className="data stack-mobile schedule-stack">
         <thead>
           <tr>
             <th style={{ width: 106 }}>Jam</th>
@@ -51,7 +51,11 @@ export function JadwalTable({
                 {HARI_JADWAL.map((hari) => {
                   const mapel = jadwal[hari][jam];
                   if (!mapel) {
-                    return <td key={hari} className="txt-muted" style={{ textAlign: "center" }}>—</td>;
+                    return (
+                      <td key={hari} className="txt-muted slot-empty" data-label={hari} style={{ textAlign: "center" }}>
+                        —
+                      </td>
+                    );
                   }
                   const guru = guruUntuk(db.teachers, kelas, mapel)?.nama;
                   const kategori = kategoriMapel(kelas, mapel);
@@ -62,6 +66,7 @@ export function JadwalTable({
                     <td
                       key={hari}
                       className={pilih ? "slot-cell" : undefined}
+                      data-label={hari}
                       role={pilih ? "button" : undefined}
                       tabIndex={pilih ? 0 : undefined}
                       title={pilih ? `Klik untuk membuat jurnal ${mapel} · ${kelas} · ${hari} jam ${jam + 1}` : undefined}

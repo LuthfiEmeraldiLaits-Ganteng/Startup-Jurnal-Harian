@@ -86,20 +86,20 @@ export function AbsensiGuru() {
             <span className="summary-pill dot-green"><b>{rekap.hadir}</b> Hadir</span>
             <span className="summary-pill dot-blue"><b>{rekap.izin}</b> Izin</span>
             <span className="summary-pill dot-amber"><b>{rekap.sakit}</b> Sakit</span>
-            <span className="summary-pill" style={{ background: "#f5f3ff", borderColor: "#ede9fe", color: "#6d28d9" }}>
+            <span className="summary-pill dot-violet">
               <b>{rekap.tugas_luar}</b> Tugas Luar
             </span>
           </div>
         </div>
 
         <div className="table-wrap">
-          <table className="data">
+          <table className="data stack-mobile">
             <thead>
               <tr>
                 <th>Guru</th>
                 <th>Mata pelajaran</th>
                 <th>Status</th>
-                <th style={{ minWidth: 220 }}>Keterangan</th>
+                <th>Keterangan</th>
               </tr>
             </thead>
             <tbody>
@@ -107,7 +107,7 @@ export function AbsensiGuru() {
                 const row = rows[t.id] ?? { status: "hadir" as StatusGuru, catatan: "" };
                 return (
                   <tr key={t.id}>
-                    <td>
+                    <td data-label="Guru">
                       <div className="cell-user">
                         <Avatar nama={t.nama} tone="violet" />
                         <div>
@@ -116,8 +116,8 @@ export function AbsensiGuru() {
                         </div>
                       </div>
                     </td>
-                    <td className="txt-muted">{labelMapelGuru(t)}</td>
-                    <td>
+                    <td className="txt-muted" data-label="Mata pelajaran">{labelMapelGuru(t)}</td>
+                    <td data-label="Status">
                       <div className="seg" role="group" aria-label={`Status ${t.nama}`}>
                         {OPTIONS.map((opt) => (
                           <button
@@ -139,7 +139,7 @@ export function AbsensiGuru() {
                         ))}
                       </div>
                     </td>
-                    <td>
+                    <td data-label="Keterangan">
                       <input
                         type="text"
                         placeholder={row.status === "hadir" ? "—" : "Contoh: dinas luar, surat dokter"}

@@ -125,7 +125,7 @@ export function GuruDashboard({ onNavigate }: { onNavigate: (id: string) => void
               }
             />
             <div className="table-wrap">
-              <table className="data">
+              <table className="data stack-mobile">
                 <thead>
                   <tr>
                     <th>Siswa</th>
@@ -141,7 +141,7 @@ export function GuruDashboard({ onNavigate }: { onNavigate: (id: string) => void
                     const meta = KATEGORI_META[v.kategori];
                     return (
                       <tr key={v.id}>
-                        <td>
+                        <td data-label="Siswa">
                           <div className="cell-user">
                             <Avatar nama={siswa?.nama ?? "-"} size="sm" tone={v.kategori === "berat" ? "amber" : "blue"} />
                             <div>
@@ -150,10 +150,10 @@ export function GuruDashboard({ onNavigate }: { onNavigate: (id: string) => void
                             </div>
                           </div>
                         </td>
-                        <td>{v.jenis}</td>
-                        <td><Badge tone={meta.tone}>{v.kategori === "ringan" ? "Ringan" : "Berat"}</Badge></td>
-                        <td className="num txt-strong">{v.poin}</td>
-                        <td className="txt-muted nowrap">{fmtTanggal(v.tanggal)}</td>
+                        <td data-label="Pelanggaran">{v.jenis}</td>
+                        <td data-label="Kategori"><Badge tone={meta.tone}>{v.kategori === "ringan" ? "Ringan" : "Berat"}</Badge></td>
+                        <td className="num txt-strong" data-label="Poin">{v.poin}</td>
+                        <td className="txt-muted nowrap" data-label="Tanggal">{fmtTanggal(v.tanggal)}</td>
                       </tr>
                     );
                   })}

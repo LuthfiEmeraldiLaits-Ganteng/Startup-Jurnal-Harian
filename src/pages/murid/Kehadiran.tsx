@@ -47,7 +47,7 @@ export function MuridKehadiran() {
           <EmptyState icon="calendar" title="Belum ada catatan" sub="Belum ada absensi dengan status ini." />
         ) : (
           <div className="table-wrap">
-            <table className="data">
+            <table className="data stack-mobile">
               <thead>
                 <tr><th>Tanggal</th><th>Status</th><th>Keterangan</th></tr>
               </thead>
@@ -56,9 +56,9 @@ export function MuridKehadiran() {
                   const meta = STATUS_ABSEN[a.status];
                   return (
                     <tr key={a.id}>
-                      <td className="nowrap">{fmtTanggal(a.tanggal)}</td>
-                      <td><Badge tone={meta.tone}>{meta.label}</Badge></td>
-                      <td className="txt-muted">{a.catatan ?? "—"}</td>
+                      <td className="nowrap" data-label="Tanggal">{fmtTanggal(a.tanggal)}</td>
+                      <td data-label="Status"><Badge tone={meta.tone}>{meta.label}</Badge></td>
+                      <td className="txt-muted" data-label="Keterangan">{a.catatan ?? "—"}</td>
                     </tr>
                   );
                 })}

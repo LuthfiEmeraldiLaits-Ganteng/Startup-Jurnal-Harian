@@ -99,7 +99,7 @@ export function MuridDashboard({ onNavigate }: { onNavigate: (id: string) => voi
               <EmptyState icon="calendar" title="Belum ada data kehadiran" />
             ) : (
               <div className="table-wrap">
-                <table className="data">
+                <table className="data stack-mobile">
                   <thead>
                     <tr><th>Tanggal</th><th>Status</th><th>Keterangan</th></tr>
                   </thead>
@@ -108,9 +108,9 @@ export function MuridDashboard({ onNavigate }: { onNavigate: (id: string) => voi
                       const meta = STATUS_ABSEN[a.status];
                       return (
                         <tr key={a.id}>
-                          <td className="nowrap">{fmtTanggal(a.tanggal)}</td>
-                          <td><Badge tone={meta.tone}>{meta.label}</Badge></td>
-                          <td className="txt-muted">{a.catatan ?? "—"}</td>
+                          <td className="nowrap" data-label="Tanggal">{fmtTanggal(a.tanggal)}</td>
+                          <td data-label="Status"><Badge tone={meta.tone}>{meta.label}</Badge></td>
+                          <td className="txt-muted" data-label="Keterangan">{a.catatan ?? "—"}</td>
                         </tr>
                       );
                     })}
@@ -148,7 +148,7 @@ export function MuridDashboard({ onNavigate }: { onNavigate: (id: string) => voi
                   </div>
                 </div>
                 <div className="table-wrap">
-                  <table className="data">
+                  <table className="data stack-mobile">
                     <thead>
                       <tr>
                         <th>Tanggal</th>
@@ -163,11 +163,11 @@ export function MuridDashboard({ onNavigate }: { onNavigate: (id: string) => voi
                         const meta = STATUS_SESI[a.status];
                         return (
                           <tr key={a.id}>
-                            <td className="nowrap">{fmtTanggal(a.tanggal)}</td>
-                            <td className="nowrap">Jam {a.jamKe}</td>
-                            <td>{a.mapel}</td>
-                            <td><Badge tone={meta.tone}>{meta.label}</Badge></td>
-                            <td className="txt-muted">{a.catatan ?? "—"}</td>
+                            <td className="nowrap" data-label="Tanggal">{fmtTanggal(a.tanggal)}</td>
+                            <td className="nowrap" data-label="Jam">Jam {a.jamKe}</td>
+                            <td data-label="Mata pelajaran">{a.mapel}</td>
+                            <td data-label="Status"><Badge tone={meta.tone}>{meta.label}</Badge></td>
+                            <td className="txt-muted" data-label="Keterangan">{a.catatan ?? "—"}</td>
                           </tr>
                         );
                       })}

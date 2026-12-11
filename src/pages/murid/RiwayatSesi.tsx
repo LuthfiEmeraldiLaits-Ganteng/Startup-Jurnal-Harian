@@ -122,7 +122,7 @@ export function MuridRiwayatSesi() {
           )
         ) : (
           <div className="table-wrap">
-            <table className="data">
+            <table className="data stack-mobile">
               <thead>
                 <tr>
                   <th>Tanggal</th>
@@ -138,12 +138,12 @@ export function MuridRiwayatSesi() {
                   const meta = STATUS_SESI[a.status];
                   return (
                     <tr key={a.id}>
-                      <td className="nowrap">{fmtTanggal(a.tanggal)}</td>
-                      <td className="nowrap">Jam {a.jamKe}</td>
-                      <td>{a.mapel}</td>
-                      <td>{guruUntuk(db.teachers, murid.kelas, a.mapel)?.nama ?? "—"}</td>
-                      <td><Badge tone={meta.tone}>{meta.label}</Badge></td>
-                      <td className="txt-muted">{a.catatan ?? "—"}</td>
+                      <td className="nowrap" data-label="Tanggal">{fmtTanggal(a.tanggal)}</td>
+                      <td className="nowrap" data-label="Jam">Jam {a.jamKe}</td>
+                      <td data-label="Mata pelajaran">{a.mapel}</td>
+                      <td data-label="Guru pengampu">{guruUntuk(db.teachers, murid.kelas, a.mapel)?.nama ?? "—"}</td>
+                      <td data-label="Status"><Badge tone={meta.tone}>{meta.label}</Badge></td>
+                      <td className="txt-muted" data-label="Keterangan">{a.catatan ?? "—"}</td>
                     </tr>
                   );
                 })}

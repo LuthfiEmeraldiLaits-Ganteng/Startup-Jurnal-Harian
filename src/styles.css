@@ -754,6 +754,8 @@ table.data tr.jadwal-break:hover td { background: #eef3fc; }
 
 .cell-sub { font-size: 10.5px; color: var(--muted); }
 
+.cell-limited { max-width: 220px; }
+
 table.data td.slot-cell {
   cursor: pointer;
   transition: background 0.15s ease;
@@ -2161,3 +2163,124 @@ table.data tr.jadwal-break td {
 ::-webkit-scrollbar-thumb { background: #cfc3a8; border: 2px solid var(--bg); border-radius: 0; }
 ::-webkit-scrollbar-thumb:hover { background: var(--brass); }
 ::-webkit-scrollbar-track { background: transparent; }
+
+/* ---- Tabel data menjadi kartu di layar kecil ---- */
+/* Hanya berlaku di bawah 640 px. Tampilan desktop tidak berubah. */
+
+@media (max-width: 640px) {
+  table.data.stack-mobile,
+  table.data.stack-mobile tbody { display: block; }
+
+  table.data.stack-mobile thead { display: none; }
+
+  table.data.stack-mobile tr {
+    display: block;
+    padding: 12px 14px;
+    border-bottom: 1px solid var(--line);
+  }
+
+  table.data.stack-mobile tbody tr:last-child { border-bottom: 0; }
+
+  table.data.stack-mobile tbody tr:hover { background: transparent; }
+
+  table.data.stack-mobile td {
+    display: grid;
+    grid-template-columns: 92px minmax(0, 1fr);
+    align-items: center;
+    column-gap: 12px;
+    padding: 5px 0;
+    border: 0;
+    text-align: left;
+  }
+
+  table.data.stack-mobile td::before {
+    content: attr(data-label);
+    grid-column: 1;
+    grid-row: 1 / span 4;
+    align-self: center;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  table.data.stack-mobile td > * {
+    grid-column: 2;
+    justify-self: start;
+    min-width: 0;
+  }
+
+  table.data.stack-mobile td:first-child {
+    display: block;
+    padding: 0 0 8px;
+    margin-bottom: 4px;
+    border-bottom: 1px dashed var(--line);
+    text-align: left;
+  }
+
+  table.data.stack-mobile td:first-child::before { content: none; }
+
+  table.data.stack-mobile td:last-child { padding-top: 8px; }
+
+  table.data.stack-mobile td:last-child::before { content: none; }
+
+  table.data.stack-mobile td .cell-user { min-width: 0; }
+
+  table.data.stack-mobile td .cell-name { white-space: normal; }
+
+  table.data.stack-mobile td.cell-limited { max-width: none; }
+}
+
+/* ---- Jurnal dan Absensi: daftar tetap lapang di 390 px ---- */
+
+@media (max-width: 480px) {
+  .journal-card { padding: 13px 14px; }
+  .journal-top { gap: 6px; }
+  .journal-foot { flex-wrap: wrap; gap: 3px 10px; }
+  .absensi-row { gap: 9px; padding: 11px 14px; }
+  .seg { width: 100%; }
+  .seg-btn { flex: 1 1 0; min-width: 0; padding: 7px 4px; font-size: 10px; }
+  .summary-pill { padding: 5px 8px; font-size: 10px; }
+}
+
+/* ---- Kerapian tambahan: label kecil dan status tidak lagi berbentuk pil ---- */
+
+.summary-pill,
+.poin-chip { border-radius: 2px; }
+
+@media (max-width: 640px) {
+  table.data.stack-mobile .seg { width: 100%; }
+
+  table.data.stack-mobile .seg-btn {
+    flex: 1 1 0;
+    min-width: 0;
+    padding: 6px 3px;
+    font-size: 10px;
+  }
+
+  table.data.stack-mobile td input,
+  table.data.stack-mobile td select { width: 100%; }
+}
+
+/* ---- Jadwal: satu jam menjadi satu kartu di layar kecil ---- */
+
+@media (max-width: 640px) {
+  table.data.stack-mobile td:not([data-label]) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  table.data.stack-mobile td:not([data-label])::before { content: none; }
+
+  table.data.schedule-stack td.slot-empty { display: none; }
+
+  table.data.schedule-stack tr.jadwal-break td {
+    text-align: left;
+    font-size: 9px;
+    padding: 6px 0;
+  }
+}
+
+@media (max-width: 640px) {
+  table.data.schedule-stack tr.schedule-empty { display: none; }
+}

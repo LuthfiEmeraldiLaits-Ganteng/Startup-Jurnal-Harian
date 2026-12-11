@@ -70,7 +70,7 @@ export function SiswaPage() {
           <EmptyState icon="users" title="Siswa tidak ditemukan" sub="Coba kata kunci atau kelas lain." />
         ) : (
           <div className="table-wrap">
-            <table className="data">
+            <table className="data stack-mobile">
               <thead>
                 <tr>
                   <th>Siswa</th>
@@ -78,7 +78,7 @@ export function SiswaPage() {
                   <th>Kehadiran</th>
                   <th>Poin</th>
                   <th>Status kedisiplinan</th>
-                  <th />
+                  <th>Aksi</th>
                 </tr>
               </thead>
               <tbody>
@@ -86,7 +86,7 @@ export function SiswaPage() {
                   const st = poinStatus(s.poin);
                   return (
                     <tr key={s.id}>
-                      <td>
+                      <td data-label="Siswa">
                         <div className="cell-user">
                           <Avatar nama={s.nama} tone={s.gender === "P" ? "violet" : "blue"} />
                           <div>
@@ -95,8 +95,8 @@ export function SiswaPage() {
                           </div>
                         </div>
                       </td>
-                      <td><Badge tone="slate">{s.kelas}</Badge></td>
-                      <td>
+                      <td data-label="Kelas"><Badge tone="slate">{s.kelas}</Badge></td>
+                      <td data-label="Kehadiran">
                         <div className="row" style={{ gap: 8, flexWrap: "nowrap" }}>
                           <span className="txt-strong num" style={{ width: 34 }}>{s.rekap.persen}%</span>
                           <div style={{ width: 64 }}>
@@ -109,9 +109,9 @@ export function SiswaPage() {
                           </div>
                         </div>
                       </td>
-                      <td><span className="poin-chip"><b>{s.poin}</b> poin</span></td>
-                      <td><Badge tone={st.tone}>{st.label}</Badge></td>
-                      <td>
+                      <td data-label="Poin"><span className="poin-chip"><b>{s.poin}</b> poin</span></td>
+                      <td data-label="Status"><Badge tone={st.tone}>{st.label}</Badge></td>
+                      <td data-label="Detail">
                         <button className="btn btn-ghost btn-sm" onClick={() => setDetailId(s.id)}>
                           Detail
                         </button>

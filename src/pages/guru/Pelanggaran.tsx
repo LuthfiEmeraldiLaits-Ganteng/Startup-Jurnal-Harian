@@ -210,7 +210,7 @@ export function PelanggaranPage() {
           <EmptyState icon="shield" title="Tidak ada catatan" sub="Ubah filter atau catat pelanggaran baru." />
         ) : (
           <div className="table-wrap">
-            <table className="data">
+            <table className="data stack-mobile">
               <thead>
                 <tr>
                   <th>Siswa</th>
@@ -219,7 +219,7 @@ export function PelanggaranPage() {
                   <th>Poin</th>
                   <th>Tindak lanjut</th>
                   <th>Tanggal</th>
-                  <th />
+                  <th>Aksi</th>
                 </tr>
               </thead>
               <tbody>
@@ -228,7 +228,7 @@ export function PelanggaranPage() {
                   const meta = KATEGORI_META[v.kategori];
                   return (
                     <tr key={v.id}>
-                      <td>
+                      <td data-label="Siswa">
                         <div className="cell-user">
                           <Avatar nama={s?.nama ?? "-"} size="sm" tone={v.kategori === "berat" ? "amber" : "blue"} />
                           <div>
@@ -237,15 +237,15 @@ export function PelanggaranPage() {
                           </div>
                         </div>
                       </td>
-                      <td>
+                      <td data-label="Pelanggaran">
                         <div className="cell-name" style={{ fontWeight: 600 }}>{v.jenis}</div>
                         {v.keterangan && <div className="cell-sub">{v.keterangan}</div>}
                       </td>
-                      <td><Badge tone={meta.tone}>{v.kategori === "ringan" ? "Ringan" : "Berat"}</Badge></td>
-                      <td><span className="poin-chip"><b>{v.poin}</b> poin</span></td>
-                      <td className="txt-muted" style={{ maxWidth: 220 }}>{v.tindakLanjut}</td>
-                      <td className="txt-muted nowrap">{fmtTanggal(v.tanggal)}</td>
-                      <td>
+                      <td data-label="Kategori"><Badge tone={meta.tone}>{v.kategori === "ringan" ? "Ringan" : "Berat"}</Badge></td>
+                      <td data-label="Poin"><span className="poin-chip"><b>{v.poin}</b> poin</span></td>
+                      <td className="txt-muted cell-limited" data-label="Tindak lanjut">{v.tindakLanjut}</td>
+                      <td className="txt-muted nowrap" data-label="Tanggal">{fmtTanggal(v.tanggal)}</td>
+                      <td data-label="Hapus">
                         <button
                           className="icon-btn danger"
                           aria-label="Hapus catatan"
