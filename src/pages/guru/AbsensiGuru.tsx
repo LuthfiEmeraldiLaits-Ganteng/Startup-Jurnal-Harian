@@ -112,7 +112,10 @@ export function AbsensiGuru() {
                         <Avatar nama={t.nama} tone="violet" />
                         <div>
                           <div className="cell-name">{t.nama}</div>
-                          <div className="cell-sub">NIP {t.nip}{t.waliKelas ? ` · Wali ${t.waliKelas}` : ""}</div>
+                          <div className="cell-sub">
+                            NIP {t.nip}{t.waliKelas ? ` · Wali ${t.waliKelas}` : ""}
+                            {t.ketuaJurusan ? ` · Ketua ${t.ketuaJurusan}` : ""}
+                          </div>
                         </div>
                       </div>
                     </td>

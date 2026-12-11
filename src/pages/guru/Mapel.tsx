@@ -1,6 +1,6 @@
 import { Badge, Card, CardHead, Icon, PageHead } from "../../components/ui";
 import { useStore } from "../../store";
-import { KURIKULUM, MAPEL_UMUM } from "../../data/mapel";
+import { KURIKULUM, MAPEL_UMUM, jurusanDariKelas } from "../../data/mapel";
 import { kelasList } from "../../lib/utils";
 
 function JurusanKelas({ jurusan, daftar }: { jurusan: string; daftar: string[] }) {
@@ -20,7 +20,8 @@ export function MapelPage() {
 
       <div className="grid grid-2">
         {Object.values(KURIKULUM).map((k) => {
-          const murid = db.students.filter((s) => s.kelas.startsWith(`${k.jurusan} `)).length;
+          const murid = db.students.filter((s) => jurusanDariKelas(s.kelas) === k.jurusan).length;
+          const ketua = db.teachers.find((t) => t.ketuaJurusan === k.jurusan);
           return (
             <Card key={k.jurusan}>
               <CardHead
@@ -29,6 +30,11 @@ export function MapelPage() {
                 action={<Badge tone="blue">{murid} murid</Badge>}
               />
               <div className="card-body stack" style={{ gap: 14 }}>
+                <div className="subject-item ketua-item">
+                  <span className="txt-small txt-muted">Ketua jurusan</span>
+                  <span className="txt-small txt-strong">{ketua?.nama ?? "Belum ditetapkan"}</span>
+                </div>
+
                 <div>
                   <div className="txt-small txt-muted" style={{ marginBottom: 6 }}>Mapel umum</div>
                   <div className="subject-list">

@@ -48,6 +48,18 @@ const RAW_TEACHERS: Array<[string, string, string?]> = [
   ["Budi Santoso, S.E.", MAPEL_KIK],
 ];
 
+/** Satu ketua jurusan untuk tiap jurusan kejuruan, memakai id guru. */
+export const KETUA_JURUSAN: Record<string, string> = {
+  RPL: "t1",
+  TJKT: "t4",
+  DKV: "t7",
+  TKR: "t10",
+};
+
+const JURUSAN_KETUA: Record<string, string> = Object.fromEntries(
+  Object.entries(KETUA_JURUSAN).map(([jurusan, id]) => [id, jurusan]),
+);
+
 /** Mapel tambahan di luar `mapel` utama, dipetakan menurut id guru. */
 export const MAPEL_TAMBAHAN_GURU: Record<string, string[]> = {
   t1: [MAPEL_KIK],
@@ -62,6 +74,7 @@ export function guruSeed(): Teacher[] {
     mapel,
     mapelLain: MAPEL_TAMBAHAN_GURU[`t${i + 1}`],
     waliKelas,
+    ketuaJurusan: JURUSAN_KETUA[`t${i + 1}`],
   }));
 }
 

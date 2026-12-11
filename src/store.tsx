@@ -132,16 +132,26 @@ function selaraskanGuru(db: DB): { db: DB; diubah: number } {
   let diubah = 0;
   const seed = guruSeed();
   const idSeed = new Set(seed.map((g) => g.id));
+  const seedById = new Map(seed.map((g) => [g.id, g]));
   const teachers = db.teachers
     .filter((t) => idSeed.has(t.id))
     .map((t) => {
+      let next = t;
       const tambahan = MAPEL_TAMBAHAN_GURU[t.id];
-      if (!tambahan?.length) return t;
-      const ada = new Set(t.mapelLain ?? []);
-      const kurang = tambahan.filter((m) => !ada.has(m));
-      if (!kurang.length) return t;
-      diubah += 1;
-      return { ...t, mapelLain: [...(t.mapelLain ?? []), ...kurang] };
+      if (tambahan?.length) {
+        const ada = new Set(next.mapelLain ?? []);
+        const kurang = tambahan.filter((m) => !ada.has(m));
+        if (kurang.length) {
+          diubah += 1;
+          next = { ...next, mapelLain: [...(next.mapelLain ?? []), ...kurang] };
+        }
+      }
+      const ketua = seedById.get(t.id)?.ketuaJurusan;
+      if (ketua && next.ketuaJurusan !== ketua) {
+        diubah += 1;
+        next = { ...next, ketuaJurusan: ketua };
+      }
+      return next;
     });
   if (teachers.length !== db.teachers.length) diubah += 1;
   const ada = new Set(teachers.map((t) => t.id));

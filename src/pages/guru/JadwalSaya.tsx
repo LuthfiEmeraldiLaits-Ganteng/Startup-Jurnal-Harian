@@ -46,6 +46,11 @@ export function JadwalSayaPage() {
       <PageHead
         title="Jadwal Saya"
         sub={`Jam mengajar ${guru.nama} (${labelMapelGuru(guru)}). Mapel umum ditampilkan memakai guru paralel sesuai kelompok kelas.`}
+        action={
+          guru.ketuaJurusan ? (
+            <Badge tone="amber">Ketua Jurusan {guru.ketuaJurusan}</Badge>
+          ) : undefined
+        }
       />
 
       <div className="stat-grid">
@@ -59,7 +64,13 @@ export function JadwalSayaPage() {
         <StatCard
           label="Mata pelajaran"
           value={labelMapelGuru(guru)}
-          note={guru.waliKelas ? `Wali kelas ${guru.waliKelas}` : "Bukan wali kelas"}
+          note={
+            guru.ketuaJurusan
+              ? `Ketua Jurusan ${guru.ketuaJurusan}`
+              : guru.waliKelas
+                ? `Wali kelas ${guru.waliKelas}`
+                : "Bukan wali kelas"
+          }
           icon="book"
           tone="blue"
         />

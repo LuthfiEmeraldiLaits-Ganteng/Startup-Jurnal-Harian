@@ -2284,3 +2284,12 @@ table.data tr.jadwal-break td {
 @media (max-width: 640px) {
   table.data.schedule-stack tr.schedule-empty { display: none; }
 }
+
+/* ---- Ketua jurusan ---- */
+
+.ketua-item {
+  background: #faf7ef;
+  border-color: var(--line-strong);
+}
+
+.ketua-item .txt-strong { font-weight: 600; }

@@ -22,6 +22,8 @@ export interface Teacher {
   /** Mapel tambahan yang juga diampu guru ini (mis. kewirausahaan Bu Rini). */
   mapelLain?: string[];
   waliKelas?: string;
+  /** Jurusan yang dipimpin guru ini, mis. "RPL". Hanya untuk guru kejuruan. */
+  ketuaJurusan?: string;
 }
 
 export interface Account {

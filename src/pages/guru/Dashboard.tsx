@@ -44,6 +44,9 @@ export function GuruDashboard({ onNavigate }: { onNavigate: (id: string) => void
         sub={`Kehadiran, jurnal mengajar, dan kedisiplinan siswa per ${fmtTanggal(tanggal)}.`}
         action={
           <>
+            {guru?.ketuaJurusan && (
+              <Badge tone="amber">Ketua Jurusan {guru.ketuaJurusan}</Badge>
+            )}
             <Badge tone="blue">{semester.label} {semester.tahunAjaran}</Badge>
             <button className="btn btn-ghost" onClick={() => onNavigate("jurnal")}>
               <Icon name="book" size={15} /> Tulis jurnal
@@ -220,6 +223,23 @@ export function GuruDashboard({ onNavigate }: { onNavigate: (id: string) => void
                   </div>
                 );
               })}
+            </div>
+          </Card>
+
+          <Card>
+            <CardHead
+              title="Peran saya"
+              sub={guru?.mapel ?? "-"}
+            />
+            <div className="card-body" style={{ paddingTop: 6 }}>
+              <div className="row-between" style={{ padding: "8px 0", borderBottom: "1px solid #f1f4fa" }}>
+                <span className="txt-small txt-muted">Ketua jurusan</span>
+                <span className="txt-strong">{guru?.ketuaJurusan ?? "—"}</span>
+              </div>
+              <div className="row-between" style={{ padding: "8px 0" }}>
+                <span className="txt-small txt-muted">Wali kelas</span>
+                <span className="txt-strong">{guru?.waliKelas ?? "—"}</span>
+              </div>
             </div>
           </Card>
 
